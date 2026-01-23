@@ -223,10 +223,12 @@ export default function Home() {
               <Card key={idx} className="border-none shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 group overflow-hidden bg-background">
                 <CardContent className="p-8">
                   <div className="h-40 flex items-center justify-center mb-6 bg-cream/30 rounded-3xl p-4 group-hover:bg-cream/50 transition-colors">
-                    {idx === 0 && <img src="/images/amigurumi-eye.png" alt="Olho Amigurumi" className="h-full object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-500" />}
-                    {idx === 1 && <img src="/images/amigurumi-glasses.png" alt="Óculos Amigurumi" className="h-full object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-500" />}
-                    {idx === 2 && <img src="/images/amigurumi-brain.png" alt="Cérebro Amigurumi" className="h-full object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-500" />}
-                    {idx > 2 && <div className={`w-14 h-14 rounded-[2rem] ${service.color} flex items-center justify-center`}>
+                    {idx === 0 && <img src="/images/amigurumi-eye-brand.png" alt="Olho Amigurumi" className="h-full object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-500" />}
+                    {idx === 1 && <img src="/images/amigurumi-patch-doll.png" alt="Ortóptica Amigurumi" className="h-full object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-500" />}
+                    {idx === 2 && <img src="/images/amigurumi-brain.png" alt="Estimulação Amigurumi" className="h-full object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-500" />}
+                    {idx === 3 && <img src="/images/amigurumi-walking-doll.png" alt="Mobilidade Amigurumi" className="h-full object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-500" />}
+                    {idx === 5 && <img src="/images/amigurumi-reading-doll.png" alt="Aprendizagem Amigurumi" className="h-full object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-500" />}
+                    {idx === 4 && <div className={`w-14 h-14 rounded-[2rem] ${service.color} flex items-center justify-center`}>
                       <service.icon className="w-7 h-7" />
                     </div>}
                   </div>
@@ -270,7 +272,7 @@ export default function Home() {
                   ))}
                 </ul>
                 <div className="pt-4 flex flex-col sm:flex-row gap-4">
-                  <a href="/ebook-desvendando-o-mundo-v3.pdf" download className="w-full sm:w-auto">
+                  <a href="/ebook-desvendando-o-mundo-v4.pdf" download className="w-full sm:w-auto">
                     <Button className="h-14 px-8 bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold rounded-3xl shadow-lg w-full text-lg">
                       Baixar E-book Agora <Download className="ml-2 w-5 h-5" />
                     </Button>
