@@ -3,33 +3,43 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
+import Layout from "./components/Layout";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 
+// Placeholder pages for development
+const PlaceholderPage = ({ title }: { title: string }) => (
+  <div className="container py-20 text-center">
+    <h1 className="text-4xl font-display font-bold mb-4 text-primary">{title}</h1>
+    <p className="text-xl text-muted-foreground mb-8">Esta página está em construção.</p>
+    <div className="w-24 h-24 bg-primary/20 rounded-full mx-auto animate-pulse flex items-center justify-center text-4xl">
+      🚧
+    </div>
+  </div>
+);
 
 function Router() {
   return (
-    <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
-      <Route component={NotFound} />
-    </Switch>
+    <Layout>
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/sobre" component={() => <PlaceholderPage title="Sobre a Érika" />} />
+        <Route path="/servicos" component={() => <PlaceholderPage title="Nossos Serviços" />} />
+        <Route path="/blog" component={() => <PlaceholderPage title="Blog Educativo" />} />
+        <Route path="/videos" component={() => <PlaceholderPage title="Galeria de Vídeos" />} />
+        <Route path="/ebook" component={() => <PlaceholderPage title="E-book Gratuito" />} />
+        <Route path="/contato" component={() => <PlaceholderPage title="Fale Conosco" />} />
+        <Route path="/404" component={NotFound} />
+        <Route component={NotFound} />
+      </Switch>
+    </Layout>
   );
 }
-
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
 
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        // switchable
-      >
+      <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
           <Router />
