@@ -2,20 +2,38 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { Menu, Phone, Instagram, Facebook, Youtube, Linkedin, MapPin, Mail, Clock } from "lucide-react";
-import { Link, useLocation } from "wouter";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { Link } from "wouter";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  const [location] = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+
+  // Handle smooth scroll to section
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    const element = document.getElementById(id);
+    if (element) {
+      const headerOffset = 100;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth"
+      });
+      setActiveSection(id);
+      setIsMobileMenuOpen(false);
+    }
+  };
 
   const navItems = [
-    { label: "Home", href: "/" },
-    { label: "Sobre", href: "/sobre" },
-    { label: "Serviços", href: "/servicos" },
-    { label: "Blog", href: "/blog" },
-    { label: "Vídeos", href: "/videos" },
-    { label: "Contato", href: "/contato" },
+    { label: "Home", id: "home" },
+    { label: "Sobre", id: "sobre" },
+    { label: "Serviços", id: "servicos" },
+    { label: "E-book", id: "ebook" },
+    { label: "Depoimentos", id: "depoimentos" },
+    { label: "Contato", id: "contato" },
   ];
 
   const socialLinks = [
@@ -47,37 +65,40 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Header */}
-      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-sm">
         <div className="container flex h-24 items-center justify-between">
-          <Link href="/">
-            <a className="flex items-center gap-3 hover:opacity-90 transition-opacity">
-              <img src="/images/logo-icon.png" alt="Logo Ícone" className="h-12 w-auto" />
-              <div className="flex flex-col leading-none">
-                <span className="font-display font-bold text-2xl text-foreground">Casa Érika Tanuri</span>
-                <span className="text-sm text-muted-foreground tracking-widest uppercase">Reabilitação Visual</span>
-              </div>
-            </a>
-          </Link>
+          <a href="#home" onClick={(e) => scrollToSection(e, "home")} className="flex items-center gap-3 hover:opacity-90 transition-opacity">
+            <img src="/images/logo-icon.png" alt="Logo Ícone" className="h-12 w-auto" />
+            <div className="flex flex-col leading-none">
+              <span className="font-display font-bold text-2xl text-foreground">Casa Érika Tanuri</span>
+              <span className="text-sm text-muted-foreground tracking-widest uppercase">Reabilitação Visual</span>
+            </div>
+          </a>
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
-              <Link key={item.href} href={item.href}>
-                <a className={cn(
-                  "text-sm font-bold uppercase tracking-wide transition-colors hover:text-primary relative group",
-                  location === item.href ? "text-primary" : "text-foreground/80"
-                )}>
-                  {item.label}
-                  <span className={cn(
-                    "absolute -bottom-2 left-0 w-full h-0.5 bg-primary scale-x-0 transition-transform group-hover:scale-x-100",
-                    location === item.href && "scale-x-100"
-                  )} />
-                </a>
-              </Link>
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => scrollToSection(e, item.id)}
+                className={cn(
+                  "text-sm font-bold uppercase tracking-wide transition-colors hover:text-primary relative group cursor-pointer",
+                  activeSection === item.id ? "text-primary" : "text-foreground/80"
+                )}
+              >
+                {item.label}
+                <span className={cn(
+                  "absolute -bottom-2 left-0 w-full h-0.5 bg-primary scale-x-0 transition-transform group-hover:scale-x-100",
+                  activeSection === item.id && "scale-x-100"
+                )} />
+              </a>
             ))}
-            <Button className="rounded-full px-8 font-bold shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all hover:-translate-y-0.5 bg-primary text-primary-foreground hover:bg-primary/90">
-              Agendar Avaliação
-            </Button>
+            <a href="https://wa.me/5562999884398" target="_blank" rel="noopener noreferrer">
+              <Button className="rounded-full px-8 font-bold shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all hover:-translate-y-0.5 bg-primary text-primary-foreground hover:bg-primary/90">
+                Agendar Avaliação
+              </Button>
+            </a>
           </nav>
 
           {/* Mobile Nav */}
@@ -94,21 +115,23 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 </div>
                 <nav className="flex flex-col gap-4">
                   {navItems.map((item) => (
-                    <Link key={item.href} href={item.href}>
-                      <a 
-                        className={cn(
-                          "text-lg font-bold py-3 border-b border-border/50 hover:text-primary transition-colors text-center",
-                          location === item.href && "text-primary"
-                        )}
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        {item.label}
-                      </a>
-                    </Link>
+                    <a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      className={cn(
+                        "text-lg font-bold py-3 border-b border-border/50 hover:text-primary transition-colors text-center cursor-pointer",
+                        activeSection === item.id && "text-primary"
+                      )}
+                      onClick={(e) => scrollToSection(e, item.id)}
+                    >
+                      {item.label}
+                    </a>
                   ))}
-                  <Button className="mt-6 w-full rounded-full font-bold h-12 text-lg">
-                    Agendar Avaliação
-                  </Button>
+                  <a href="https://wa.me/5562999884398" target="_blank" rel="noopener noreferrer" className="w-full">
+                    <Button className="mt-6 w-full rounded-full font-bold h-12 text-lg">
+                      Agendar Avaliação
+                    </Button>
+                  </a>
                   
                   <div className="flex gap-6 mt-8 justify-center">
                     {socialLinks.map((social, idx) => (
@@ -153,22 +176,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div>
               <h3 className="font-bold mb-6 text-foreground text-lg">Especialidades</h3>
               <ul className="space-y-3 text-sm text-muted-foreground">
-                <li><Link href="/servicos"><a className="hover:text-primary transition-colors">Reabilitação Visual</a></Link></li>
-                <li><Link href="/servicos"><a className="hover:text-primary transition-colors">Estimulação Neurovisual</a></Link></li>
-                <li><Link href="/servicos"><a className="hover:text-primary transition-colors">Ortóptica</a></Link></li>
-                <li><Link href="/servicos"><a className="hover:text-primary transition-colors">Orientação e Mobilidade</a></Link></li>
-                <li><Link href="/servicos"><a className="hover:text-primary transition-colors">Terapia Ocupacional</a></Link></li>
+                <li><a href="#servicos" onClick={(e) => scrollToSection(e, "servicos")} className="hover:text-primary transition-colors">Reabilitação Visual</a></li>
+                <li><a href="#servicos" onClick={(e) => scrollToSection(e, "servicos")} className="hover:text-primary transition-colors">Estimulação Neurovisual</a></li>
+                <li><a href="#servicos" onClick={(e) => scrollToSection(e, "servicos")} className="hover:text-primary transition-colors">Ortóptica</a></li>
+                <li><a href="#servicos" onClick={(e) => scrollToSection(e, "servicos")} className="hover:text-primary transition-colors">Orientação e Mobilidade</a></li>
+                <li><a href="#servicos" onClick={(e) => scrollToSection(e, "servicos")} className="hover:text-primary transition-colors">Terapia Ocupacional</a></li>
               </ul>
             </div>
 
             <div>
               <h3 className="font-bold mb-6 text-foreground text-lg">Links Rápidos</h3>
               <ul className="space-y-3 text-sm text-muted-foreground">
-                <li><Link href="/sobre"><a className="hover:text-primary transition-colors">Sobre a Érika</a></Link></li>
-                <li><Link href="/blog"><a className="hover:text-primary transition-colors">Blog Educativo</a></Link></li>
-                <li><Link href="/videos"><a className="hover:text-primary transition-colors">Galeria de Vídeos</a></Link></li>
-                <li><Link href="/ebook"><a className="hover:text-primary transition-colors">Baixar E-book</a></Link></li>
-                <li><Link href="/contato"><a className="hover:text-primary transition-colors">Agendar Visita</a></Link></li>
+                <li><a href="#sobre" onClick={(e) => scrollToSection(e, "sobre")} className="hover:text-primary transition-colors">Sobre a Érika</a></li>
+                <li><a href="#ebook" onClick={(e) => scrollToSection(e, "ebook")} className="hover:text-primary transition-colors">E-book Gratuito</a></li>
+                <li><a href="#depoimentos" onClick={(e) => scrollToSection(e, "depoimentos")} className="hover:text-primary transition-colors">Depoimentos</a></li>
+                <li><a href="#contato" onClick={(e) => scrollToSection(e, "contato")} className="hover:text-primary transition-colors">Agendar Visita</a></li>
               </ul>
             </div>
 

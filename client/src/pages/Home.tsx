@@ -12,7 +12,6 @@ import {
   Download,
   PlayCircle,
   Glasses,
-  Baby,
   Activity,
   MapPin
 } from "lucide-react";
@@ -23,7 +22,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       
       {/* HERO SECTION */}
-      <section className="relative pt-12 pb-24 md:pt-20 md:pb-32 overflow-hidden bg-gradient-to-b from-background to-primary/5">
+      <section id="home" className="relative pt-12 pb-24 md:pt-20 md:pb-32 overflow-hidden bg-gradient-to-b from-background to-primary/5">
         {/* Abstract organic shapes background */}
         <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-secondary/30 rounded-full blur-3xl opacity-60"></div>
         <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-primary/20 rounded-full blur-3xl opacity-60"></div>
@@ -51,14 +50,18 @@ export default function Home() {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="rounded-full px-8 text-lg h-14 shadow-xl shadow-primary/20 hover:shadow-primary/30 transition-all hover:-translate-y-1 bg-primary text-primary-foreground hover:bg-primary/90">
-                  Agendar Avaliação
-                  <ArrowRight className="ml-2 w-5 h-5" />
-                </Button>
-                <Button variant="outline" size="lg" className="rounded-full px-8 text-lg h-14 border-2 hover:bg-accent/50 text-foreground border-primary/20">
-                  <PlayCircle className="mr-2 w-5 h-5 text-primary" />
-                  Conheça a Casa
-                </Button>
+                <a href="https://wa.me/5562999884398" target="_blank" rel="noopener noreferrer">
+                  <Button size="lg" className="rounded-full px-8 text-lg h-14 shadow-xl shadow-primary/20 hover:shadow-primary/30 transition-all hover:-translate-y-1 bg-primary text-primary-foreground hover:bg-primary/90 w-full sm:w-auto">
+                    Agendar Avaliação
+                    <ArrowRight className="ml-2 w-5 h-5" />
+                  </Button>
+                </a>
+                <a href="#sobre">
+                  <Button variant="outline" size="lg" className="rounded-full px-8 text-lg h-14 border-2 hover:bg-accent/50 text-foreground border-primary/20 w-full sm:w-auto">
+                    <PlayCircle className="mr-2 w-5 h-5 text-primary" />
+                    Conheça a Casa
+                  </Button>
+                </a>
               </div>
               
               <div className="pt-4 flex items-center gap-4 text-sm text-muted-foreground">
@@ -104,8 +107,62 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ABOUT SECTION */}
+      <section id="sobre" className="py-24 bg-accent/30 relative overflow-hidden">
+        <div className="container relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div className="order-2 lg:order-1 relative">
+              <div className="absolute -top-10 -left-10 w-40 h-40 bg-secondary/30 rounded-full blur-2xl"></div>
+              <img 
+                src="/images/erika-perfil.jpg" 
+                alt="Dra. Érika Tanuri" 
+                className="rounded-[2rem] shadow-2xl w-full h-auto object-cover relative z-10 aspect-[3/4]"
+              />
+              <div className="absolute -bottom-10 -right-10 w-full h-full border-4 border-primary/20 rounded-[2rem] -z-0 transform translate-x-4 translate-y-4"></div>
+            </div>
+            
+            <div className="order-1 lg:order-2 space-y-6">
+              <span className="text-primary font-bold tracking-wider uppercase text-sm">Nossa Especialista</span>
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground">
+                Dra. Érika Tanuri <br/>
+                <span className="text-primary text-2xl font-normal">CREFITO 19-36518F</span>
+              </h2>
+              
+              <div className="space-y-4 text-muted-foreground text-lg leading-relaxed">
+                <p>
+                  Fisioterapeuta graduada há mais de 25 anos, com vasta experiência em <strong>Ortóptica e Ciências da Visão</strong>. Dedica sua carreira a transformar a vida de crianças e adultos com baixa visão.
+                </p>
+                
+                <div className="bg-white/50 p-6 rounded-2xl border border-primary/10 text-sm space-y-2">
+                  <h4 className="font-bold text-foreground mb-2">Formação e Especializações:</h4>
+                  <ul className="space-y-1 list-disc list-inside">
+                    <li>Ortóptica e Ciências da Visão (Celso Lisboa)</li>
+                    <li>A Criança com Baixa Visão e Deficiência Múltipla (Perkins School, EUA)</li>
+                    <li>Distúrbios de Aprendizagem Relacionados à Visão / Síndrome de Irlen</li>
+                    <li>Orientação e Mobilidade (CRER)</li>
+                    <li>Métodos ABA, PECS e Hanen Program</li>
+                  </ul>
+                </div>
+
+                <p className="italic text-primary font-medium">
+                  "Minha missão é levar desenvolvimento e alívio aos pais. Que eles sintam confiança e esperança."
+                </p>
+              </div>
+              
+              <div className="pt-4">
+                <a href="https://wa.me/5562999884398" target="_blank" rel="noopener noreferrer">
+                  <Button variant="default" size="lg" className="rounded-full px-8 bg-primary text-primary-foreground hover:bg-primary/90 font-bold shadow-lg">
+                    Conheça Nossa História
+                  </Button>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* SERVICES SUMMARY */}
-      <section className="py-24 bg-white">
+      <section id="servicos" className="py-24 bg-white">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <h2 className="text-3xl md:text-4xl font-display font-bold mb-4 text-foreground">
@@ -164,11 +221,6 @@ export default function Home() {
                   <p className="text-muted-foreground leading-relaxed text-sm">
                     {service.desc}
                   </p>
-                  <Link href="/servicos">
-                    <a className="inline-flex items-center mt-4 text-sm font-bold text-primary hover:underline">
-                      Saiba mais <ArrowRight className="w-4 h-4 ml-1" />
-                    </a>
-                  </Link>
                 </CardContent>
               </Card>
             ))}
@@ -176,79 +228,27 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ABOUT SECTION */}
-      <section className="py-24 bg-accent/30 relative overflow-hidden">
-        <div className="container relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="order-2 lg:order-1 relative">
-              <div className="absolute -top-10 -left-10 w-40 h-40 bg-secondary/30 rounded-full blur-2xl"></div>
-              <img 
-                src="/images/erika-perfil.jpg" 
-                alt="Dra. Érika Tanuri" 
-                className="rounded-[2rem] shadow-2xl w-full h-auto object-cover relative z-10 aspect-[3/4]"
-              />
-              <div className="absolute -bottom-10 -right-10 w-full h-full border-4 border-primary/20 rounded-[2rem] -z-0 transform translate-x-4 translate-y-4"></div>
-            </div>
-            
-            <div className="order-1 lg:order-2 space-y-6">
-              <span className="text-primary font-bold tracking-wider uppercase text-sm">Nossa Especialista</span>
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground">
-                Dra. Érika Tanuri <br/>
-                <span className="text-primary text-2xl font-normal">CREFITO 19-36518F</span>
-              </h2>
-              
-              <div className="space-y-4 text-muted-foreground text-lg leading-relaxed">
-                <p>
-                  Fisioterapeuta graduada há mais de 25 anos, com vasta experiência em <strong>Ortóptica e Ciências da Visão</strong>. Dedica sua carreira a transformar a vida de crianças e adultos com baixa visão.
-                </p>
-                
-                <div className="bg-white/50 p-6 rounded-2xl border border-primary/10 text-sm space-y-2">
-                  <h4 className="font-bold text-foreground mb-2">Formação e Especializações:</h4>
-                  <ul className="space-y-1 list-disc list-inside">
-                    <li>Ortóptica e Ciências da Visão (Celso Lisboa)</li>
-                    <li>A Criança com Baixa Visão e Deficiência Múltipla (Perkins School, EUA)</li>
-                    <li>Distúrbios de Aprendizagem Relacionados à Visão / Síndrome de Irlen</li>
-                    <li>Orientação e Mobilidade (CRER)</li>
-                    <li>Métodos ABA, PECS e Hanen Program</li>
-                  </ul>
-                </div>
-
-                <p className="italic text-primary font-medium">
-                  "Minha missão é levar desenvolvimento e alívio aos pais. Que eles sintam confiança e esperança."
-                </p>
-              </div>
-              
-              <div className="pt-4">
-                <Button variant="default" size="lg" className="rounded-full px-8 bg-primary text-primary-foreground hover:bg-primary/90 font-bold shadow-lg">
-                  Conheça Nossa História
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* E-BOOK LEAD MAGNET */}
-      <section className="py-20 bg-primary text-primary-foreground relative overflow-hidden">
+      <section id="ebook" className="py-20 bg-primary text-primary-foreground relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
         <div className="container relative z-10">
           <div className="bg-white/10 backdrop-blur-sm rounded-3xl p-8 md:p-12 border border-white/20">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
               <div className="space-y-6">
                 <div className="inline-block px-4 py-1 bg-secondary text-secondary-foreground rounded-full text-sm font-bold">
-                  Material Gratuito
+                  Material Gratuito para Pais
                 </div>
                 <h2 className="text-3xl md:text-4xl font-display font-bold">
                   Guia Prático: Estimulando a Visão em Casa
                 </h2>
                 <p className="text-lg opacity-90">
-                  Baixe nosso e-book exclusivo "Desvendando o Mundo com Novos Olhos" e aprenda técnicas simples para ajudar no desenvolvimento visual do seu filho hoje mesmo.
+                  Mora longe e não tem especialista por perto? Baixe nosso e-book "Desvendando o Mundo com Novos Olhos" e comece a estimular seu filho hoje mesmo com atividades práticas.
                 </p>
                 <ul className="space-y-2">
                   {[
-                    "Sinais de alerta para baixa visão",
-                    "Brincadeiras que estimulam o foco",
-                    "Como adaptar o ambiente doméstico"
+                    "10 Atividades Práticas para Fazer em Casa",
+                    "Cartões de Alto Contraste para Imprimir",
+                    "Dicas para Identificar Sinais de Alerta"
                   ].map((item, i) => (
                     <li key={i} className="flex items-center gap-2">
                       <CheckCircle2 className="w-5 h-5 text-secondary" />
@@ -257,18 +257,13 @@ export default function Home() {
                   ))}
                 </ul>
                 <div className="pt-4 flex flex-col sm:flex-row gap-4">
-                  <div className="flex-1">
-                    <input 
-                      type="email" 
-                      placeholder="Seu melhor e-mail" 
-                      className="w-full h-12 px-4 rounded-xl bg-white text-foreground border-none focus:ring-2 focus:ring-secondary placeholder:text-muted-foreground"
-                    />
-                  </div>
-                  <Button className="h-12 px-8 bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold rounded-xl shadow-lg">
-                    Baixar Agora <Download className="ml-2 w-4 h-4" />
-                  </Button>
+                  <a href="/ebook-desvendando-o-mundo.pdf" download className="w-full sm:w-auto">
+                    <Button className="h-14 px-8 bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold rounded-xl shadow-lg w-full text-lg">
+                      Baixar E-book Agora <Download className="ml-2 w-5 h-5" />
+                    </Button>
+                  </a>
                 </div>
-                <p className="text-xs opacity-70">Respeitamos sua privacidade. Zero spam.</p>
+                <p className="text-xs opacity-70">Download direto e gratuito. Feito com amor para ajudar sua família.</p>
               </div>
               
               <div className="flex justify-center">
@@ -286,7 +281,7 @@ export default function Home() {
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="py-24 bg-background">
+      <section id="depoimentos" className="py-24 bg-background">
         <div className="container">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground">
@@ -335,7 +330,7 @@ export default function Home() {
       </section>
 
       {/* CTA FINAL */}
-      <section className="py-24 bg-white relative overflow-hidden">
+      <section id="contato" className="py-24 bg-white relative overflow-hidden">
         <div className="container text-center relative z-10">
           <h2 className="text-3xl md:text-5xl font-display font-bold mb-6 text-foreground">
             Prontos para dar o primeiro passo?
@@ -349,11 +344,11 @@ export default function Home() {
                 Falar no WhatsApp
               </Button>
             </a>
-            <Link href="/contato">
+            <a href="https://goo.gl/maps/38TD7b7" target="_blank" rel="noopener noreferrer">
               <Button variant="outline" size="lg" className="rounded-full px-10 h-14 text-lg border-2 w-full sm:w-auto">
                 Ver Localização
               </Button>
-            </Link>
+            </a>
           </div>
         </div>
       </section>
