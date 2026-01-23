@@ -32,82 +32,92 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --font-sans: "Mulish", sans-serif;
-  --font-display: "Quicksand", sans-serif;
+  /* Fonts from Identity Manual: Nunito Sans (Body) and Nexa (Display - approximated with Quicksand/Montserrat) */
+  --font-sans: "Nunito Sans", sans-serif;
+  --font-display: "Quicksand", sans-serif; /* Using Quicksand as close match for Nexa rounded feel */
 }
 
 :root {
-  /* Jardim Sensorial Palette */
-  /* Primary: Sage Green #8DA399 -> OKLCH(0.7 0.05 160) approx */
-  --primary: oklch(0.7 0.08 160);
-  --primary-foreground: oklch(0.98 0 0);
+  /* 
+    Official Brand Palette 
+    #bbc79c (Light Green) -> Primary
+    #f8c1bb (Soft Pink) -> Secondary
+    #f4eed8 (Cream) -> Background
+    #586e5c (Dark Green) -> Foreground/Text
+    #f6d57b (Yellow) -> Accent
+  */
+  
+  /* Primary: Light Green #bbc79c -> OKLCH(0.8 0.05 120) approx */
+  --primary: oklch(0.78 0.06 120);
+  --primary-foreground: oklch(0.35 0.05 140); /* Dark green for contrast on light green */
 
-  /* Secondary: Soft Pink #D4A5A5 -> OKLCH(0.75 0.1 20) approx */
-  --secondary: oklch(0.8 0.08 20);
-  --secondary-foreground: oklch(0.3 0.05 20);
+  /* Secondary: Soft Pink #f8c1bb -> OKLCH(0.85 0.06 30) approx */
+  --secondary: oklch(0.85 0.06 30);
+  --secondary-foreground: oklch(0.35 0.05 140);
 
-  /* Background: Cream/Off-white #F9F7F2 */
-  --background: oklch(0.98 0.01 90);
-  --foreground: oklch(0.35 0.02 90); /* Charcoal Gray */
+  /* Background: Cream #f4eed8 -> OKLCH(0.95 0.03 90) approx */
+  --background: oklch(0.96 0.02 90);
+  --foreground: oklch(0.45 0.05 140); /* #586e5c Dark Green Text */
 
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.35 0.02 90);
+  --card-foreground: oklch(0.45 0.05 140);
 
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.35 0.02 90);
+  --popover-foreground: oklch(0.45 0.05 140);
 
-  --muted: oklch(0.95 0.01 90);
-  --muted-foreground: oklch(0.55 0.02 90);
+  --muted: oklch(0.93 0.02 90);
+  --muted-foreground: oklch(0.6 0.05 140);
 
-  --accent: oklch(0.92 0.03 95); /* Warm light beige */
-  --accent-foreground: oklch(0.35 0.02 90);
+  /* Accent: Yellow #f6d57b -> OKLCH(0.88 0.12 85) approx */
+  --accent: oklch(0.88 0.12 85);
+  --accent-foreground: oklch(0.45 0.05 140);
 
   --destructive: oklch(0.65 0.2 25);
   --destructive-foreground: oklch(0.98 0 0);
 
-  --border: oklch(0.9 0.01 90);
-  --input: oklch(0.9 0.01 90);
-  --ring: oklch(0.7 0.08 160); /* Same as primary */
+  --border: oklch(0.85 0.03 120);
+  --input: oklch(0.85 0.03 120);
+  --ring: oklch(0.78 0.06 120);
 
-  --radius: 1rem; /* More rounded for friendly feel */
+  --radius: 1rem;
 
-  /* Chart colors for potential graphs */
-  --chart-1: oklch(0.7 0.08 160); /* Sage */
-  --chart-2: oklch(0.8 0.08 20); /* Pink */
-  --chart-3: oklch(0.85 0.1 85); /* Yellow/Mustard */
-  --chart-4: oklch(0.6 0.1 250); /* Soft Blue */
-  --chart-5: oklch(0.7 0.15 30); /* Terracotta */
+  /* Chart colors */
+  --chart-1: oklch(0.78 0.06 120); /* Light Green */
+  --chart-2: oklch(0.85 0.06 30); /* Pink */
+  --chart-3: oklch(0.88 0.12 85); /* Yellow */
+  --chart-4: oklch(0.45 0.05 140); /* Dark Green */
+  --chart-5: oklch(0.6 0.1 250); /* Blue (complementary) */
 }
 
 .dark {
-  /* Dark mode adjustments - maintaining warmth */
-  --background: oklch(0.2 0.02 90);
-  --foreground: oklch(0.95 0.01 90);
+  /* Dark mode adjustments - Inverting cream to dark green */
+  --background: oklch(0.25 0.05 140); /* Dark Green #2f3d32 approx */
+  --foreground: oklch(0.95 0.03 90); /* Cream text */
 
-  --card: oklch(0.25 0.02 90);
-  --card-foreground: oklch(0.95 0.01 90);
+  --card: oklch(0.3 0.05 140);
+  --card-foreground: oklch(0.95 0.03 90);
 
-  --popover: oklch(0.25 0.02 90);
-  --popover-foreground: oklch(0.95 0.01 90);
+  --popover: oklch(0.3 0.05 140);
+  --popover-foreground: oklch(0.95 0.03 90);
 
-  --primary: oklch(0.7 0.08 160);
-  --primary-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.78 0.06 120); /* Keep light green for accents */
+  --primary-foreground: oklch(0.25 0.05 140);
 
-  --secondary: oklch(0.4 0.08 20);
-  --secondary-foreground: oklch(0.95 0.01 90);
+  --secondary: oklch(0.85 0.06 30);
+  --secondary-foreground: oklch(0.25 0.05 140);
 
-  --muted: oklch(0.3 0.02 90);
-  --muted-foreground: oklch(0.7 0.02 90);
+  --muted: oklch(0.35 0.05 140);
+  --muted-foreground: oklch(0.8 0.03 90);
 
-  --accent: oklch(0.3 0.02 90);
-  --accent-foreground: oklch(0.95 0.01 90);
+  --accent: oklch(0.88 0.12 85);
+  --accent-foreground: oklch(0.25 0.05 140);
 
   --destructive: oklch(0.5 0.2 25);
   --destructive-foreground: oklch(0.98 0 0);
 
-  --border: oklch(0.35 0.02 90);
-  --input: oklch(0.35 0.02 90);
-  --ring: oklch(0.6 0.08 160);
+  --border: oklch(0.4 0.05 140);
+  --input: oklch(0.4 0.05 140);
+  --ring: oklch(0.78 0.06 120);
 }
 
 @layer base {
@@ -118,7 +128,7 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-bold text-foreground/90;
+    @apply font-display font-bold text-foreground;
   }
 }
 
@@ -146,7 +156,6 @@
     }
   }
   
-  /* Custom utility for organic shapes */
   .shape-blob {
     border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
   }

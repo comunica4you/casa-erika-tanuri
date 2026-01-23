@@ -10,7 +10,11 @@ import {
   Users, 
   Star,
   Download,
-  PlayCircle
+  PlayCircle,
+  Glasses,
+  Baby,
+  Activity,
+  MapPin
 } from "lucide-react";
 import { Link } from "wouter";
 
@@ -19,39 +23,39 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       
       {/* HERO SECTION */}
-      <section className="relative pt-20 pb-32 overflow-hidden bg-gradient-to-b from-background to-accent/30">
+      <section className="relative pt-12 pb-24 md:pt-20 md:pb-32 overflow-hidden bg-gradient-to-b from-background to-primary/5">
         {/* Abstract organic shapes background */}
-        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-secondary/20 rounded-full blur-3xl opacity-50"></div>
-        <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-primary/10 rounded-full blur-3xl opacity-50"></div>
+        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-secondary/30 rounded-full blur-3xl opacity-60"></div>
+        <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-primary/20 rounded-full blur-3xl opacity-60"></div>
 
         <div className="container relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-8 animate-in slide-in-from-left duration-1000">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/30 text-secondary-foreground font-medium text-sm">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/40 text-secondary-foreground font-bold text-sm uppercase tracking-wider">
                 <Heart className="w-4 h-4 fill-secondary-foreground" />
-                <span>Acolhimento, Ciência e Amor</span>
+                <span>Confiança e Esperança</span>
               </div>
               
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold leading-tight text-foreground">
                 Novos olhos para <br/>
                 <span className="text-primary relative inline-block">
                   desvendar o mundo
-                  <svg className="absolute w-full h-3 -bottom-1 left-0 text-secondary opacity-60" viewBox="0 0 100 10" preserveAspectRatio="none">
+                  <svg className="absolute w-full h-3 -bottom-1 left-0 text-secondary opacity-80" viewBox="0 0 100 10" preserveAspectRatio="none">
                     <path d="M0 5 Q 50 10 100 5" stroke="currentColor" strokeWidth="8" fill="none" />
                   </svg>
                 </span>
               </h1>
               
               <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl">
-                Na Casa Érika Tanuri, unimos reabilitação visual especializada e desenvolvimento infantil integrado. Um espaço onde cada criança é respeitada em seu tempo e cada família é acolhida com cuidado.
+                Na Casa de Desenvolver, unimos reabilitação visual especializada e desenvolvimento infantil integrado. Levamos desenvolvimento e alívio aos pais, para que sintam confiança e esperança no futuro de seus filhos.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="rounded-full px-8 text-lg h-14 shadow-xl shadow-primary/20 hover:shadow-primary/30 transition-all hover:-translate-y-1">
+                <Button size="lg" className="rounded-full px-8 text-lg h-14 shadow-xl shadow-primary/20 hover:shadow-primary/30 transition-all hover:-translate-y-1 bg-primary text-primary-foreground hover:bg-primary/90">
                   Agendar Avaliação
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
-                <Button variant="outline" size="lg" className="rounded-full px-8 text-lg h-14 border-2 hover:bg-accent/50">
+                <Button variant="outline" size="lg" className="rounded-full px-8 text-lg h-14 border-2 hover:bg-accent/50 text-foreground border-primary/20">
                   <PlayCircle className="mr-2 w-5 h-5 text-primary" />
                   Conheça a Casa
                 </Button>
@@ -65,33 +69,33 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
-                <p>Mais de <span className="font-bold text-foreground">500 famílias</span> atendidas</p>
+                <p>Referência em <span className="font-bold text-foreground">Baixa Visão e Autismo</span></p>
               </div>
             </div>
             
             <div className="relative animate-in slide-in-from-right duration-1000 delay-200">
-              <div className="relative rounded-[2rem] overflow-hidden shadow-2xl border-8 border-white transform rotate-2 hover:rotate-0 transition-transform duration-500">
+              <div className="relative rounded-[2rem] overflow-hidden shadow-2xl border-8 border-white transform rotate-2 hover:rotate-0 transition-transform duration-500 group">
                 <img 
-                  src="/images/hero-bg.jpg" 
-                  alt="Terapeuta interagindo com criança" 
-                  className="w-full h-auto object-cover aspect-[4/3]"
+                  src="/images/terapia-1.jpg" 
+                  alt="Criança em terapia visual na Casa Érika Tanuri" 
+                  className="w-full h-auto object-cover aspect-[4/3] group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                 <div className="absolute bottom-6 left-6 text-white">
-                  <p className="font-display font-bold text-xl">Desenvolvimento com Afeto</p>
-                  <p className="text-sm opacity-90">Especialistas em Baixa Visão e Autismo</p>
+                  <p className="font-display font-bold text-xl">Desenvolvimento Global</p>
+                  <p className="text-sm opacity-90 font-light">Suporte integral às necessidades da criança</p>
                 </div>
               </div>
               
               {/* Floating Badge */}
-              <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl animate-bounce-slow">
+              <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl animate-bounce-slow border border-primary/10">
                 <div className="flex items-center gap-3">
-                  <div className="bg-green-100 p-2 rounded-full">
-                    <Star className="w-6 h-6 text-green-600 fill-green-600" />
+                  <div className="bg-primary/20 p-2 rounded-full">
+                    <Star className="w-6 h-6 text-primary fill-primary" />
                   </div>
                   <div>
-                    <p className="font-bold text-foreground">Referência</p>
-                    <p className="text-xs text-muted-foreground">em Goiânia</p>
+                    <p className="font-bold text-foreground">Excelência</p>
+                    <p className="text-xs text-muted-foreground">Clínica Especializada</p>
                   </div>
                 </div>
               </div>
@@ -105,10 +109,10 @@ export default function Home() {
         <div className="container">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <h2 className="text-3xl md:text-4xl font-display font-bold mb-4 text-foreground">
-              Um olhar completo para o <span className="text-secondary-foreground">desenvolvimento</span>
+              Atendimento <span className="text-primary">Multidisciplinar</span> Especializado
             </h2>
             <p className="text-muted-foreground text-lg">
-              Nossa equipe multidisciplinar atua de forma integrada para potenciar as habilidades do seu filho.
+              Nossa equipe atua de forma integrada para potenciar as habilidades visuais, motoras e cognitivas de crianças e adultos.
             </p>
           </div>
 
@@ -117,47 +121,47 @@ export default function Home() {
               {
                 icon: Eye,
                 title: "Reabilitação Visual",
-                desc: "Estimulação de foco, atenção e percepção para crianças com baixa visão.",
-                color: "bg-blue-100 text-blue-600"
+                desc: "Estimulação de foco, atenção e percepção para crianças com baixa visão e cegueira.",
+                color: "bg-green-100 text-green-700"
               },
               {
-                icon: Brain,
-                title: "Neuropsicopedagogia",
-                desc: "Avaliação e intervenção nos processos de aprendizagem e cognitivos.",
-                color: "bg-purple-100 text-purple-600"
+                icon: Glasses,
+                title: "Ortóptica",
+                desc: "Exame da motilidade ocular e tratamento dos distúrbios sensoriais da visão binocular.",
+                color: "bg-blue-100 text-blue-700"
+              },
+              {
+                icon: Activity,
+                title: "Estimulação Neurovisual",
+                desc: "Fisioterapia especializada para Paralisia Cerebral, síndromes e TEA.",
+                color: "bg-purple-100 text-purple-700"
+              },
+              {
+                icon: MapPin,
+                title: "Orientação e Mobilidade",
+                desc: "Desenvolvimento da autonomia e locomoção segura para deficientes visuais.",
+                color: "bg-orange-100 text-orange-700"
               },
               {
                 icon: Users,
                 title: "Terapia Ocupacional",
                 desc: "Autonomia, coordenação motora e integração sensorial para o dia a dia.",
-                color: "bg-orange-100 text-orange-600"
+                color: "bg-pink-100 text-pink-700"
               },
               {
-                icon: Music,
-                title: "Musicoterapia",
-                desc: "Expressão e comunicação através da música para desenvolvimento sensorial.",
-                color: "bg-pink-100 text-pink-600"
-              },
-              {
-                icon: CheckCircle2,
-                title: "Fisioterapia Motora",
-                desc: "Desenvolvimento motor global, equilíbrio e força muscular.",
-                color: "bg-green-100 text-green-600"
-              },
-              {
-                icon: Heart,
-                title: "Acolhimento Familiar",
-                desc: "Suporte emocional e orientação para pais e cuidadores em toda a jornada.",
-                color: "bg-red-100 text-red-600"
+                icon: Brain,
+                title: "Distúrbios de Aprendizagem",
+                desc: "Tratamento de dificuldades escolares relacionadas à visão (ex: Síndrome de Irlen).",
+                color: "bg-yellow-100 text-yellow-700"
               }
             ].map((service, idx) => (
-              <Card key={idx} className="border-none shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 group overflow-hidden">
+              <Card key={idx} className="border-none shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 group overflow-hidden bg-background">
                 <CardContent className="p-8">
                   <div className={`w-14 h-14 rounded-2xl ${service.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
                     <service.icon className="w-7 h-7" />
                   </div>
-                  <h3 className="text-xl font-bold mb-3 font-display">{service.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">
+                  <h3 className="text-xl font-bold mb-3 font-display text-foreground">{service.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed text-sm">
                     {service.desc}
                   </p>
                   <Link href="/servicos">
@@ -179,34 +183,43 @@ export default function Home() {
             <div className="order-2 lg:order-1 relative">
               <div className="absolute -top-10 -left-10 w-40 h-40 bg-secondary/30 rounded-full blur-2xl"></div>
               <img 
-                src="/images/about-erika.jpg" 
-                alt="Érika Tanuri" 
-                className="rounded-[2rem] shadow-2xl w-full h-auto object-cover relative z-10"
+                src="/images/erika-perfil.jpg" 
+                alt="Dra. Érika Tanuri" 
+                className="rounded-[2rem] shadow-2xl w-full h-auto object-cover relative z-10 aspect-[3/4]"
               />
               <div className="absolute -bottom-10 -right-10 w-full h-full border-4 border-primary/20 rounded-[2rem] -z-0 transform translate-x-4 translate-y-4"></div>
             </div>
             
             <div className="order-1 lg:order-2 space-y-6">
-              <span className="text-primary font-bold tracking-wider uppercase text-sm">Quem Somos</span>
+              <span className="text-primary font-bold tracking-wider uppercase text-sm">Nossa Especialista</span>
               <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground">
-                Muito prazer, sou <br/>
-                <span className="text-primary">Érika Tanuri</span>
+                Dra. Érika Tanuri <br/>
+                <span className="text-primary text-2xl font-normal">CREFITO 19-36518F</span>
               </h2>
               
               <div className="space-y-4 text-muted-foreground text-lg leading-relaxed">
                 <p>
-                  Sou fisioterapeuta especializada em Ortóptica e Ciências da Visão, mas antes de tudo, sou apaixonada pelo potencial de cada criança.
+                  Fisioterapeuta graduada há mais de 25 anos, com vasta experiência em <strong>Ortóptica e Ciências da Visão</strong>. Dedica sua carreira a transformar a vida de crianças e adultos com baixa visão.
                 </p>
-                <p>
-                  Acredito que a visão é a porta de entrada para o mundo, mas o afeto é a chave que a destranca. Por isso, criei a Casa Érika Tanuri: um lugar onde a ciência de ponta encontra o calor de um lar.
-                </p>
-                <p>
-                  Aqui, não tratamos apenas diagnósticos. Cuidamos de pessoas, acolhemos famílias e celebramos cada pequena grande vitória do desenvolvimento.
+                
+                <div className="bg-white/50 p-6 rounded-2xl border border-primary/10 text-sm space-y-2">
+                  <h4 className="font-bold text-foreground mb-2">Formação e Especializações:</h4>
+                  <ul className="space-y-1 list-disc list-inside">
+                    <li>Ortóptica e Ciências da Visão (Celso Lisboa)</li>
+                    <li>A Criança com Baixa Visão e Deficiência Múltipla (Perkins School, EUA)</li>
+                    <li>Distúrbios de Aprendizagem Relacionados à Visão / Síndrome de Irlen</li>
+                    <li>Orientação e Mobilidade (CRER)</li>
+                    <li>Métodos ABA, PECS e Hanen Program</li>
+                  </ul>
+                </div>
+
+                <p className="italic text-primary font-medium">
+                  "Minha missão é levar desenvolvimento e alívio aos pais. Que eles sintam confiança e esperança."
                 </p>
               </div>
               
               <div className="pt-4">
-                <Button variant="default" size="lg" className="rounded-full px-8">
+                <Button variant="default" size="lg" className="rounded-full px-8 bg-primary text-primary-foreground hover:bg-primary/90 font-bold shadow-lg">
                   Conheça Nossa História
                 </Button>
               </div>
@@ -229,7 +242,7 @@ export default function Home() {
                   Guia Prático: Estimulando a Visão em Casa
                 </h2>
                 <p className="text-lg opacity-90">
-                  Baixe nosso e-book exclusivo "Desvendando o Mundo com Novos Olhos" e aprenda 10 técnicas simples para ajudar no desenvolvimento visual do seu filho hoje mesmo.
+                  Baixe nosso e-book exclusivo "Desvendando o Mundo com Novos Olhos" e aprenda técnicas simples para ajudar no desenvolvimento visual do seu filho hoje mesmo.
                 </p>
                 <ul className="space-y-2">
                   {[
@@ -248,7 +261,7 @@ export default function Home() {
                     <input 
                       type="email" 
                       placeholder="Seu melhor e-mail" 
-                      className="w-full h-12 px-4 rounded-xl bg-white text-foreground border-none focus:ring-2 focus:ring-secondary"
+                      className="w-full h-12 px-4 rounded-xl bg-white text-foreground border-none focus:ring-2 focus:ring-secondary placeholder:text-muted-foreground"
                     />
                   </div>
                   <Button className="h-12 px-8 bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold rounded-xl shadow-lg">
@@ -262,7 +275,7 @@ export default function Home() {
                 <div className="relative w-64 aspect-[3/4] bg-white rounded-r-2xl shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500 flex items-center justify-center text-primary font-display font-bold text-center p-8 border-l-8 border-l-secondary">
                   <div className="space-y-4">
                     <span className="text-4xl">📚</span>
-                    <p className="text-xl">CAPA DO E-BOOK</p>
+                    <p className="text-xl text-foreground">CAPA DO E-BOOK</p>
                     <p className="text-sm text-muted-foreground font-sans font-normal">Desvendando o Mundo com Novos Olhos</p>
                   </div>
                 </div>
@@ -299,9 +312,9 @@ export default function Home() {
                 role: "Paciente recente"
               }
             ].map((t, idx) => (
-              <Card key={idx} className="bg-accent/20 border-none shadow-sm">
+              <Card key={idx} className="bg-accent/30 border-none shadow-sm hover:shadow-md transition-all">
                 <CardContent className="p-8 flex flex-col h-full">
-                  <div className="mb-6 text-primary">
+                  <div className="mb-6 text-yellow-400">
                     {[1,2,3,4,5].map(s => <Star key={s} className="w-4 h-4 inline-block fill-current" />)}
                   </div>
                   <p className="text-muted-foreground italic mb-6 flex-1">"{t.text}"</p>
@@ -328,15 +341,19 @@ export default function Home() {
             Prontos para dar o primeiro passo?
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-10">
-            Agende uma visita para conhecer nosso espaço e conversar sobre o desenvolvimento do seu filho. Sem compromisso, apenas acolhimento.
+            Agende uma visita para conhecer nosso espaço no Setor Jaó e conversar sobre o desenvolvimento do seu filho. Sem compromisso, apenas acolhimento.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Button size="lg" className="rounded-full px-10 h-14 text-lg shadow-xl shadow-primary/25">
-              Falar no WhatsApp
-            </Button>
-            <Button variant="outline" size="lg" className="rounded-full px-10 h-14 text-lg">
-              Ver Localização
-            </Button>
+            <a href="https://wa.me/5562999884398" target="_blank" rel="noopener noreferrer">
+              <Button size="lg" className="rounded-full px-10 h-14 text-lg shadow-xl shadow-primary/25 bg-[#25D366] hover:bg-[#128C7E] text-white w-full sm:w-auto">
+                Falar no WhatsApp
+              </Button>
+            </a>
+            <Link href="/contato">
+              <Button variant="outline" size="lg" className="rounded-full px-10 h-14 text-lg border-2 w-full sm:w-auto">
+                Ver Localização
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
