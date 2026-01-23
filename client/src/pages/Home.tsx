@@ -272,9 +272,9 @@ export default function Home() {
                   ))}
                 </ul>
                 <div className="pt-4 flex flex-col sm:flex-row gap-4">
-                  <a href="/ebook-desvendando-o-mundo-v4.pdf" download className="w-full sm:w-auto">
+                  <a href="/ebook-desvendando-o-mundo-v5.pdf" download className="w-full sm:w-auto">
                     <Button className="h-14 px-8 bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold rounded-3xl shadow-lg w-full text-lg">
-                      Baixar E-book Agora <Download className="ml-2 w-5 h-5" />
+                      Baixar Manual Completo <Download className="ml-2 w-5 h-5" />
                     </Button>
                   </a>
                 </div>
