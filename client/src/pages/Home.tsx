@@ -23,6 +23,14 @@ export default function Home() {
       
       {/* HERO SECTION */}
       <section id="home" className="relative pt-12 pb-24 md:pt-20 md:pb-32 overflow-hidden bg-gradient-to-b from-background to-primary/5">
+        {/* Background Image */}
+        <div className="absolute inset-0 z-0 opacity-30">
+          <img 
+            src="/images/amigurumi-hero-bg.png" 
+            alt="Fundo suave de amigurumi" 
+            className="w-full h-full object-cover"
+          />
+        </div>
         {/* Abstract organic shapes background */}
         <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-secondary/30 rounded-full blur-3xl opacity-60"></div>
         <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-primary/20 rounded-full blur-3xl opacity-60"></div>
@@ -91,7 +99,7 @@ export default function Home() {
               </div>
               
               {/* Floating Badge */}
-              <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl animate-bounce-slow border border-primary/10">
+              <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-[2rem] shadow-xl animate-bounce-slow border border-primary/10">
                 <div className="flex items-center gap-3">
                   <div className="bg-primary/20 p-2 rounded-full">
                     <Star className="w-6 h-6 text-primary fill-primary" />
@@ -133,7 +141,7 @@ export default function Home() {
                   Fisioterapeuta graduada há mais de 25 anos, com vasta experiência em <strong>Ortóptica e Ciências da Visão</strong>. Dedica sua carreira a transformar a vida de crianças e adultos com baixa visão.
                 </p>
                 
-                <div className="bg-white/50 p-6 rounded-2xl border border-primary/10 text-sm space-y-2">
+                <div className="bg-white/50 p-6 rounded-[2rem] border border-primary/10 text-sm space-y-2">
                   <h4 className="font-bold text-foreground mb-2">Formação e Especializações:</h4>
                   <ul className="space-y-1 list-disc list-inside">
                     <li>Ortóptica e Ciências da Visão (Celso Lisboa)</li>
@@ -214,8 +222,13 @@ export default function Home() {
             ].map((service, idx) => (
               <Card key={idx} className="border-none shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 group overflow-hidden bg-background">
                 <CardContent className="p-8">
-                  <div className={`w-14 h-14 rounded-2xl ${service.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
-                    <service.icon className="w-7 h-7" />
+                  <div className="h-40 flex items-center justify-center mb-6 bg-cream/30 rounded-3xl p-4 group-hover:bg-cream/50 transition-colors">
+                    {idx === 0 && <img src="/images/amigurumi-eye.png" alt="Olho Amigurumi" className="h-full object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-500" />}
+                    {idx === 1 && <img src="/images/amigurumi-glasses.png" alt="Óculos Amigurumi" className="h-full object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-500" />}
+                    {idx === 2 && <img src="/images/amigurumi-brain.png" alt="Cérebro Amigurumi" className="h-full object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-500" />}
+                    {idx > 2 && <div className={`w-14 h-14 rounded-[2rem] ${service.color} flex items-center justify-center`}>
+                      <service.icon className="w-7 h-7" />
+                    </div>}
                   </div>
                   <h3 className="text-xl font-bold mb-3 font-display text-foreground">{service.title}</h3>
                   <p className="text-muted-foreground leading-relaxed text-sm">
@@ -257,8 +270,8 @@ export default function Home() {
                   ))}
                 </ul>
                 <div className="pt-4 flex flex-col sm:flex-row gap-4">
-                  <a href="/ebook-desvendando-o-mundo-v2.pdf" download className="w-full sm:w-auto">
-                    <Button className="h-14 px-8 bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold rounded-xl shadow-lg w-full text-lg">
+                  <a href="/ebook-desvendando-o-mundo-v3.pdf" download className="w-full sm:w-auto">
+                    <Button className="h-14 px-8 bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold rounded-3xl shadow-lg w-full text-lg">
                       Baixar E-book Agora <Download className="ml-2 w-5 h-5" />
                     </Button>
                   </a>
