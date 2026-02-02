@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { 
@@ -18,6 +19,10 @@ import {
 import { Link } from "wouter";
 
 export default function Home() {
+  useEffect(() => {
+    document.title = "Casa Érika Tanuri | Reabilitação Visual Infantil";
+  }, []);
+
   return (
     <div className="flex flex-col min-h-screen">
       
