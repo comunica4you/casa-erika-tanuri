@@ -160,50 +160,8 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Parte 2: A Especialista (Dra. Érika) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="order-2 lg:order-1 relative">
-              <div className="absolute -top-10 -left-10 w-40 h-40 bg-secondary/30 rounded-full blur-2xl"></div>
-              <img 
-                src="/images/erika-perfil.jpg" 
-                alt="Dra. Érika Tanuri" 
-                className="rounded-[2rem] shadow-2xl w-full h-auto object-cover relative z-10 aspect-[3/4]"
-              />
-              <div className="absolute -bottom-10 -right-10 w-full h-full border-4 border-primary/20 rounded-[2rem] -z-0 transform translate-x-4 translate-y-4"></div>
-            </div>
-            
-            <div className="order-1 lg:order-2 space-y-6">
-              <span className="text-primary font-bold tracking-wider uppercase text-sm">Nossa Especialista</span>
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground">
-                Dra. Érika Tanuri <br/>
-                <span className="text-primary text-2xl font-normal">CREFITO 19-36518F</span>
-              </h2>
-              
-              <div className="space-y-4 text-muted-foreground text-lg leading-relaxed">
-                <p>
-                  Fisioterapeuta graduada há mais de 25 anos, com vasta experiência em <strong>Ortóptica e Ciências da Visão</strong>. Dedica sua carreira a transformar a vida de crianças e adultos com baixa visão.
-                </p>
-                
-                <div className="bg-white/50 p-6 rounded-[2rem] border border-primary/10 text-sm space-y-2">
-                  <h4 className="font-bold text-foreground mb-2">Formação e Especializações:</h4>
-                  <ul className="space-y-1 list-disc list-inside">
-                    <li>Ortóptica e Ciências da Visão (Celso Lisboa)</li>
-                    <li>A Criança com Baixa Visão e Deficiência Múltipla (Perkins School, EUA)</li>
-                    <li>Distúrbios de Aprendizagem Relacionados à Visão / Síndrome de Irlen</li>
-                    <li>Orientação e Mobilidade (CRER)</li>
-                    <li>Métodos ABA, PECS e Hanen Program</li>
-                  </ul>
-                </div>
-
-                <p className="italic text-primary font-medium">
-                  "Minha missão é levar desenvolvimento e alívio aos pais. Que eles sintam confiança e esperança."
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Fluxograma Metodologia */}
-          <div className="mt-24">
+          {/* Parte 2: Metodologia Érika Tanuri */}
+          <div className="mb-24">
             <div className="text-center max-w-3xl mx-auto mb-12">
               <h3 className="text-2xl font-bold text-primary mb-4">Metodologia Érika Tanuri</h3>
               <p className="text-muted-foreground text-lg">
@@ -240,6 +198,48 @@ export default function Home() {
                   Você sai da avaliação entendendo exatamente o que seu filho precisa.
                   <br/>
                   <span className="font-bold text-primary">É assim que começamos um tratamento seguro!</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Parte 3: A Especialista (Dra. Érika) */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div className="order-2 lg:order-1 relative">
+              <div className="absolute -top-10 -left-10 w-40 h-40 bg-secondary/30 rounded-full blur-2xl"></div>
+              <img 
+                src="/images/erika-perfil.jpg" 
+                alt="Dra. Érika Tanuri" 
+                className="rounded-[2rem] shadow-2xl w-full h-auto object-cover relative z-10 aspect-[3/4]"
+              />
+              <div className="absolute -bottom-10 -right-10 w-full h-full border-4 border-primary/20 rounded-[2rem] -z-0 transform translate-x-4 translate-y-4"></div>
+            </div>
+            
+            <div className="order-1 lg:order-2 space-y-6">
+              <span className="text-primary font-bold tracking-wider uppercase text-sm">Nossa Especialista</span>
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground">
+                Dra. Érika Tanuri <br/>
+                <span className="text-primary text-2xl font-normal">CREFITO 19-36518F</span>
+              </h2>
+              
+              <div className="space-y-4 text-muted-foreground text-lg leading-relaxed">
+                <p>
+                  Fisioterapeuta graduada há mais de 25 anos, com vasta experiência em <strong>Ortóptica e Ciências da Visão</strong>. Dedica sua carreira a transformar a vida de crianças e adultos com baixa visão.
+                </p>
+                
+                <div className="bg-white/50 p-6 rounded-[2rem] border border-primary/10 text-sm space-y-2">
+                  <h4 className="font-bold text-foreground mb-2">Formação e Especializações:</h4>
+                  <ul className="space-y-1 list-disc list-inside">
+                    <li>Ortóptica e Ciências da Visão (Celso Lisboa)</li>
+                    <li>A Criança com Baixa Visão e Deficiência Múltipla (Perkins School, EUA)</li>
+                    <li>Distúrbios de Aprendizagem Relacionados à Visão / Síndrome de Irlen</li>
+                    <li>Orientação e Mobilidade (CRER)</li>
+                    <li>Métodos ABA, PECS e Hanen Program</li>
+                  </ul>
+                </div>
+
+                <p className="italic text-primary font-medium">
+                  "Minha missão é levar desenvolvimento e alívio aos pais. Que eles sintam confiança e esperança."
                 </p>
               </div>
             </div>
