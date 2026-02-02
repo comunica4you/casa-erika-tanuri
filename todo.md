@@ -1,0 +1,35 @@
+# Project TODO
+
+## Concluído
+- [x] Design e estrutura inicial do site
+- [x] Seção Hero com apresentação
+- [x] Seção Sobre (Casa + Metodologia + Dra. Érika)
+- [x] Seção de Serviços
+- [x] Seção E-book
+- [x] Seção Depoimentos
+- [x] Seção Contato
+- [x] Layout responsivo
+- [x] Integração com WhatsApp
+- [x] E-book V5 (versão revista digital)
+- [x] Vídeo institucional integrado
+- [x] Fluxograma da metodologia
+- [x] SEO otimizado (título, descrição, keywords)
+- [x] Reordenação de seções (Casa → Metodologia → Érika)
+- [x] Upgrade para Full-Stack (web-db-user)
+- [x] Sistema de notificações implementado
+
+## Sistema de Notificações
+- [x] Tabela de notificações no banco de dados
+- [x] Funções de backend (criar, listar, marcar como lida, deletar)
+- [x] API endpoints (tRPC)
+- [x] Componente NotificationCenter (sino com contador)
+- [x] Página de demonstração (/notificacoes)
+- [x] Suporte a 4 tipos: info, success, warning, error
+
+## Próximos Passos Sugeridos
+- [ ] Integração com sistema de agendamento online (Calendly/Doctoralia)
+- [ ] Formulário de captura de leads para e-book
+- [ ] Blog educativo com artigos sobre desenvolvimento visual
+- [ ] Galeria de vídeos educativos
+- [ ] Sistema de depoimentos com moderação
+- [ ] Painel administrativo para gerenciar conteúdo

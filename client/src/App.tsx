@@ -6,6 +6,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import Layout from "./components/Layout";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import NotificationDemo from "./pages/NotificationDemo";
 
 // Placeholder pages for development
 const PlaceholderPage = ({ title }: { title: string }) => (
@@ -17,8 +18,8 @@ const PlaceholderPage = ({ title }: { title: string }) => (
     </div>
   </div>
 );
-
 function Router() {
+  // make sure to consider if you need authentication for certain routes
   return (
     <Layout>
       <Switch>
@@ -29,6 +30,7 @@ function Router() {
         <Route path="/videos" component={() => <PlaceholderPage title="Galeria de Vídeos" />} />
         <Route path="/ebook" component={() => <PlaceholderPage title="E-book Gratuito" />} />
         <Route path="/contato" component={() => <PlaceholderPage title="Fale Conosco" />} />
+        <Route path="/notificacoes" component={NotificationDemo} />
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />
       </Switch>

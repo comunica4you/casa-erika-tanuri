@@ -17,8 +17,13 @@ import {
   MapPin
 } from "lucide-react";
 import { Link } from "wouter";
+import { useAuth } from "@/_core/hooks/useAuth";
 
 export default function Home() {
+  // The userAuth hooks provides authentication state
+  // To implement login/logout functionality, simply call logout() or redirect to getLoginUrl()
+  let { user, loading, error, isAuthenticated, logout } = useAuth();
+
   useEffect(() => {
     document.title = "Casa Érika Tanuri | Reabilitação Visual Infantil";
   }, []);
