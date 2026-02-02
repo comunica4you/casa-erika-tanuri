@@ -18,11 +18,48 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { trpc } from "@/lib/trpc";
+import { useState } from "react";
+import { toast } from "sonner";
+import { useLocation } from "wouter";
 
 export default function Home() {
   // The userAuth hooks provides authentication state
   // To implement login/logout functionality, simply call logout() or redirect to getLoginUrl()
   let { user, loading, error, isAuthenticated, logout } = useAuth();
+  const [, setLocation] = useLocation();
+
+  // Contact form state
+  const [contactForm, setContactForm] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+
+  const createContactMessage = trpc.contactMessages.create.useMutation({
+    onSuccess: () => {
+      toast.success("✅ Mensagem enviada com sucesso!");
+      setContactForm({ name: "", email: "", message: "" });
+      setTimeout(() => {
+        setLocation("/obrigado");
+      }, 1000);
+    },
+    onError: (error) => {
+      toast.error("❌ Erro ao enviar mensagem. Tente novamente.");
+      console.error("Error sending contact message:", error);
+    },
+  });
+
+  const handleContactSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!contactForm.name || !contactForm.email || !contactForm.message) {
+      toast.error("⚠️ Por favor, preencha todos os campos.");
+      return;
+    }
+
+    createContactMessage.mutate(contactForm);
+  };
 
   useEffect(() => {
     document.title = "Casa Érika Tanuri | Reabilitação Visual Infantil";
@@ -572,20 +609,50 @@ export default function Home() {
             
             <div className="p-12 flex flex-col justify-center">
                <h3 className="text-2xl font-bold text-primary mb-6">Envie uma mensagem</h3>
-               <form className="space-y-4">
+               <form className="space-y-4" onSubmit={handleContactSubmit}>
                  <div className="space-y-2">
                    <label htmlFor="name" className="text-sm font-medium text-foreground">Nome</label>
-                   <input type="text" id="name" className="w-full p-3 rounded-xl border bg-background focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="Seu nome" />
+                   <input 
+                     type="text" 
+                     id="name" 
+                     value={contactForm.name}
+                     onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
+                     className="w-full p-3 rounded-xl border bg-background focus:ring-2 focus:ring-primary/20 outline-none transition-all" 
+                     placeholder="Seu nome"
+                     required
+                   />
                  </div>
                  <div className="space-y-2">
                    <label htmlFor="email" className="text-sm font-medium text-foreground">E-mail</label>
-                   <input type="email" id="email" className="w-full p-3 rounded-xl border bg-background focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="seu@email.com" />
+                   <input 
+                     type="email" 
+                     id="email" 
+                     value={contactForm.email}
+                     onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
+                     className="w-full p-3 rounded-xl border bg-background focus:ring-2 focus:ring-primary/20 outline-none transition-all" 
+                     placeholder="seu@email.com"
+                     required
+                   />
                  </div>
                  <div className="space-y-2">
                    <label htmlFor="message" className="text-sm font-medium text-foreground">Mensagem</label>
-                   <textarea id="message" rows={4} className="w-full p-3 rounded-xl border bg-background focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="Como podemos ajudar?"></textarea>
+                   <textarea 
+                     id="message" 
+                     rows={4} 
+                     value={contactForm.message}
+                     onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
+                     className="w-full p-3 rounded-xl border bg-background focus:ring-2 focus:ring-primary/20 outline-none transition-all" 
+                     placeholder="Como podemos ajudar?"
+                     required
+                   ></textarea>
                  </div>
-                 <Button className="w-full rounded-full h-12 font-bold text-lg">Enviar Mensagem</Button>
+                 <Button 
+                   type="submit" 
+                   className="w-full rounded-full h-12 font-bold text-lg"
+                   disabled={createContactMessage.isPending}
+                 >
+                   {createContactMessage.isPending ? "Enviando..." : "Enviar Mensagem"}
+                 </Button>
                </form>
             </div>
           </div>

@@ -68,3 +68,10 @@
 - [x] Adicionar botão de download do e-book
 - [x] Adicionar convite para grupo de apoio
 - [x] Configurar notificação automática para Dra. Érika quando novo lead baixar e-book
+
+## Formulário de Contato
+- [x] Conectar formulário de contato da home ao backend
+- [x] Salvar mensagens no banco de dados
+- [x] Enviar notificação automática para Dra. Érika
+- [x] Redirecionar para página de obrigado após envio
+- [x] Adicionar validação de campos

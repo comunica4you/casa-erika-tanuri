@@ -68,7 +68,17 @@ export const appRouter = router({
         })
       )
       .mutation(async ({ input }) => {
-        return await contactMessagesDb.createContactMessage(input);
+        const result = await contactMessagesDb.createContactMessage(input);
+        
+        // Notify owner about new contact message (non-blocking)
+        notifyOwner({
+          title: "\u1F4E7 Nova Mensagem de Contato!",
+          content: `Uma nova mensagem foi recebida:\n\n\u1F464 Nome: ${input.name}\n\u2709\uFE0F Email: ${input.email}\n\u1F4AC Mensagem: ${input.message.substring(0, 100)}${input.message.length > 100 ? '...' : ''}\n\nAcesse o painel administrativo para responder.`,
+        }).catch((error) => {
+          console.error("[ContactMessages] Failed to notify owner:", error);
+        });
+        
+        return result;
       }),
     
     // Admin-only endpoints
