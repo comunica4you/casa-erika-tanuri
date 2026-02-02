@@ -157,12 +157,76 @@ export default function Home() {
                 </p>
               </div>
               
-              <div className="pt-4">
-                <a href="https://wa.me/5562999884398" target="_blank" rel="noopener noreferrer">
-                  <Button variant="default" size="lg" className="rounded-full px-8 bg-primary text-primary-foreground hover:bg-primary/90 font-bold shadow-lg">
-                    Conheça Nossa História
-                  </Button>
-                </a>
+              {/* Seção Conheça a Casa */}
+              <div className="mt-12 space-y-6">
+                <h3 className="text-2xl font-bold text-primary border-b-2 border-secondary pb-2 inline-block">Conheça a Casa</h3>
+                
+                <div className="rounded-[2rem] overflow-hidden shadow-xl aspect-video w-full bg-black relative group">
+                  <iframe 
+                    width="100%" 
+                    height="100%" 
+                    src="https://www.youtube.com/embed/LZLRMhL_a-M?rel=0" 
+                    title="Conheça a Casa Érika Tanuri" 
+                    frameBorder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowFullScreen
+                    className="absolute inset-0"
+                  ></iframe>
+                </div>
+
+                <div className="bg-white/60 p-6 rounded-[2rem] border border-primary/10">
+                  <p className="text-muted-foreground leading-relaxed">
+                    Um espaço pensado para acolher você e seu filho em cada detalhe. Aqui, cada ambiente foi planejado para ser acessível, confortável e inclusivo. Porque acreditamos que o cuidado só acontece de forma completa quando também acolhe o coração das famílias.
+                  </p>
+                </div>
+              </div>
+
+              {/* Fluxograma Metodologia */}
+              <div className="mt-12">
+                <h3 className="text-2xl font-bold text-primary mb-6">Metodologia Érika Tanuri</h3>
+                <p className="text-muted-foreground mb-8">
+                  Muitas famílias chegam sem saber por onde começar. Por isso, nossa primeira consulta não é apenas uma avaliação: é um processo completo de compreensão da criança.
+                </p>
+
+                <div className="relative">
+                  {/* Linha conectora vertical para mobile */}
+                  <div className="absolute left-6 top-4 bottom-4 w-1 bg-secondary/30 md:hidden"></div>
+                  
+                  {/* Linha conectora horizontal para desktop */}
+                  <div className="hidden md:block absolute top-6 left-4 right-4 h-1 bg-secondary/30"></div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    {[
+                      { step: "1", title: "Acolher", desc: "Escutamos a história antes do laudo." },
+                      { step: "2", title: "Avaliação Integrada", desc: "Analisamos visão, corpo, linguagem e comportamento." },
+                      { step: "3", title: "Diagnóstico Funcional", desc: "O que reabilitar, tratar e prevenir." },
+                      { step: "4", title: "Plano Terapêutico", desc: "Metas, frequência e direção clara." }
+                    ].map((item, idx) => (
+                      <div key={idx} className="relative flex md:flex-col items-start md:items-center gap-4 md:text-center bg-white md:bg-transparent p-4 md:p-0 rounded-xl shadow-sm md:shadow-none z-10">
+                        <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xl shrink-0 shadow-lg border-4 border-white">
+                          {item.step}
+                        </div>
+                        <div>
+                          <h4 className="font-bold text-foreground text-lg">{item.title}</h4>
+                          <p className="text-sm text-muted-foreground mt-1">{item.desc}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-8 bg-secondary/20 p-6 rounded-2xl text-center">
+                  <p className="text-primary font-medium text-lg">
+                    "Você sai da avaliação entendendo exatamente o que seu filho precisa, com metas, frequência e direção."
+                  </p>
+                  <div className="mt-4">
+                     <a href="https://wa.me/5562999884398" target="_blank" rel="noopener noreferrer">
+                      <Button className="rounded-full px-8 font-bold bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg animate-pulse">
+                        Agendar Avaliação Inicial
+                      </Button>
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

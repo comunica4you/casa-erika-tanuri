@@ -39,7 +39,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const socialLinks = [
     { icon: Instagram, href: "https://www.instagram.com/reabilitacaovisual.erikatanuri/" },
     { icon: Facebook, href: "https://www.facebook.com/erikatanuri.fisio/" },
-    { icon: Linkedin, href: "https://www.linkedin.com/in/érika-tanuri-frança-425a3a140/?originalSubdomain=br" },
+    
     { icon: Youtube, href: "https://www.youtube.com/channel/UCvfCZCZaF5VMW8Af5yvOeJA" },
   ];
 
@@ -199,7 +199,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <ul className="space-y-4 text-sm text-muted-foreground">
                 <li className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                  <span>Rua J-03, Nº 42, Qd. 14, Lt. 16<br/>Setor Jaó, Goiânia – GO</span>
+                  <a href="https://share.google/MnlrivfcljP0FmxnZ" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+                    Rua J-03, Nº 42, Qd. 14, Lt. 16<br/>Setor Jaó, Goiânia – GO
+                  </a>
                 </li>
                 <li className="flex items-center gap-3">
                   <Phone className="w-5 h-5 text-primary shrink-0" />
