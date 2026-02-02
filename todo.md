@@ -56,3 +56,9 @@
 ## Rodapé e Créditos
 - [x] Adicionar rodapé com créditos da Comunica 4 You
 - [x] Link para https://www.comunica4you.com/
+
+## Melhorias de Conversão e UX
+- [x] Página de obrigado após envio do formulário de contato
+- [x] Email automático de boas-vindas após download do e-book
+- [x] Menu E-book direcionando para landing page
+- [x] Botão "Saiba Mais" na seção do e-book direcionando para página de captura

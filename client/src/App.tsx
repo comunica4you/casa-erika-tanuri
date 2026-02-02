@@ -10,6 +10,7 @@ import NotificationDemo from "./pages/NotificationDemo";
 import EbookLanding from "./pages/EbookLanding";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminLeads from "./pages/AdminLeads";
+import ThankYou from "./pages/ThankYou";
 
 // Placeholder pages for development
 const PlaceholderPage = ({ title }: { title: string }) => (
@@ -36,6 +37,7 @@ function Router() {
         <Route path="/notificacoes" component={NotificationDemo} />
         <Route path="/admin" component={AdminDashboard} />
         <Route path="/admin/leads" component={AdminLeads} />
+        <Route path="/obrigado" component={ThankYou} />
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />
       </Switch>

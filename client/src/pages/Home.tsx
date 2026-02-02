@@ -433,14 +433,14 @@ export default function Home() {
                 </ul>
                 
                 <div className="pt-6">
-                  <a href="/ebook-desvendando-o-mundo-v5.pdf" download className="inline-block w-full sm:w-auto">
+                  <Link href="/ebook">
                     <Button size="lg" className="rounded-full px-8 text-lg h-16 bg-secondary text-secondary-foreground hover:bg-secondary/90 w-full shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all">
-                      <Download className="mr-3 w-6 h-6" />
-                      Baixar E-book Grátis
+                      <ArrowRight className="mr-3 w-6 h-6" />
+                      Saiba Mais
                     </Button>
-                  </a>
+                  </Link>
                   <p className="mt-4 text-sm opacity-70 text-center sm:text-left">
-                    *Download imediato em PDF (Versão Revista Digital)
+                    *Acesse a página de captura para baixar o e-book
                   </p>
                 </div>
               </div>

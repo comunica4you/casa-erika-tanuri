@@ -28,12 +28,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   };
 
   const navItems = [
-    { label: "Home", id: "home" },
-    { label: "Sobre", id: "sobre" },
-    { label: "Serviços", id: "servicos" },
-    { label: "E-book", id: "ebook" },
-    { label: "Depoimentos", id: "depoimentos" },
-    { label: "Contato", id: "contato" },
+    { label: "Home", id: "home", isScroll: true },
+    { label: "Sobre", id: "sobre", isScroll: true },
+    { label: "Serviços", id: "servicos", isScroll: true },
+    { label: "E-book", id: "/ebook", isScroll: false },
+    { label: "Depoimentos", id: "depoimentos", isScroll: true },
+    { label: "Contato", id: "contato", isScroll: true },
   ];
 
   const socialLinks = [
@@ -78,21 +78,30 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => scrollToSection(e, item.id)}
-                className={cn(
-                  "text-sm font-bold uppercase tracking-wide transition-colors hover:text-primary relative group cursor-pointer",
-                  activeSection === item.id ? "text-primary" : "text-foreground/80"
-                )}
-              >
-                {item.label}
-                <span className={cn(
-                  "absolute -bottom-2 left-0 w-full h-0.5 bg-primary scale-x-0 transition-transform group-hover:scale-x-100",
-                  activeSection === item.id && "scale-x-100"
-                )} />
-              </a>
+              item.isScroll ? (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(e) => scrollToSection(e, item.id)}
+                  className={cn(
+                    "text-sm font-bold uppercase tracking-wide transition-colors hover:text-primary relative group cursor-pointer",
+                    activeSection === item.id ? "text-primary" : "text-foreground/80"
+                  )}
+                >
+                  {item.label}
+                  <span className={cn(
+                    "absolute -bottom-2 left-0 w-full h-0.5 bg-primary scale-x-0 transition-transform group-hover:scale-x-100",
+                    activeSection === item.id && "scale-x-100"
+                  )} />
+                </a>
+              ) : (
+                <Link key={item.id} href={item.id}>
+                  <span className="text-sm font-bold uppercase tracking-wide transition-colors hover:text-primary relative group cursor-pointer text-foreground/80">
+                    {item.label}
+                    <span className="absolute -bottom-2 left-0 w-full h-0.5 bg-primary scale-x-0 transition-transform group-hover:scale-x-100" />
+                  </span>
+                </Link>
+              )
             ))}
             <a href="https://wa.me/5562999884398" target="_blank" rel="noopener noreferrer">
               <Button className="rounded-full px-8 font-bold shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all hover:-translate-y-0.5 bg-primary text-primary-foreground hover:bg-primary/90">
