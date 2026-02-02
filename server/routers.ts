@@ -7,6 +7,7 @@ import * as notificationsDb from "./notifications";
 import * as contactMessagesDb from "./contactMessages";
 import * as leadsDb from "./leads";
 import { sendEbookWelcomeEmail } from "./_core/email";
+import { notifyOwner } from "./_core/notification";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -119,6 +120,15 @@ export const appRouter = router({
         // Send welcome email (non-blocking)
         sendEbookWelcomeEmail(input.name, input.email).catch((error) => {
           console.error("[Leads] Failed to send welcome email:", error);
+        });
+        
+        // Notify owner about new lead (non-blocking)
+        const whatsappInfo = input.whatsapp ? `\nWhatsApp: ${input.whatsapp}` : "";
+        notifyOwner({
+          title: "\u1F4E9 Novo Lead do E-book!",
+          content: `Um novo lead acabou de baixar o e-book:\n\n\u1F464 Nome: ${input.name}\n\u2709\uFE0F Email: ${input.email}${whatsappInfo}\n\nAcesse o painel administrativo para mais detalhes.`,
+        }).catch((error) => {
+          console.error("[Leads] Failed to notify owner:", error);
         });
         
         return { success: true, alreadyExists: false };

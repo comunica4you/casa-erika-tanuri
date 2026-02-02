@@ -62,3 +62,9 @@
 - [x] Email automático de boas-vindas após download do e-book
 - [x] Menu E-book direcionando para landing page
 - [x] Botão "Saiba Mais" na seção do e-book direcionando para página de captura
+
+## Página de Obrigado e Notificações
+- [x] Atualizar página de obrigado com copy completa
+- [x] Adicionar botão de download do e-book
+- [x] Adicionar convite para grupo de apoio
+- [x] Configurar notificação automática para Dra. Érika quando novo lead baixar e-book

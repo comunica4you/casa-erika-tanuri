@@ -1,150 +1,121 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { CheckCircle2, Heart, Instagram, Facebook, Youtube, Phone, Calendar } from "lucide-react";
+import { Heart, Download, Users, AlertCircle } from "lucide-react";
 import { useEffect } from "react";
 
 export default function ThankYou() {
   useEffect(() => {
-    document.title = "Obrigado! | Casa Érika Tanuri";
+    document.title = "Obrigada! | Casa Érika Tanuri";
   }, []);
 
-  const socialLinks = [
-    { 
-      icon: Instagram, 
-      href: "https://www.instagram.com/reabilitacaovisual.erikatanuri/",
-      label: "Instagram",
-      color: "hover:bg-pink-500"
-    },
-    { 
-      icon: Facebook, 
-      href: "https://www.facebook.com/erikatanuri.fisio/",
-      label: "Facebook",
-      color: "hover:bg-blue-600"
-    },
-    { 
-      icon: Youtube, 
-      href: "https://www.youtube.com/channel/UCvfCZCZaF5VMW8Af5yvOeJA",
-      label: "YouTube",
-      color: "hover:bg-red-600"
-    },
-  ];
-
   return (
-    <div className="min-h-screen bg-gradient-to-b from-primary/10 via-background to-secondary/10 flex items-center justify-center p-4">
-      <div className="max-w-4xl w-full space-y-8">
-        {/* Success Message */}
-        <Card className="text-center p-12 shadow-2xl border-2 border-primary/20">
-          <div className="mb-6">
-            <div className="w-24 h-24 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6 animate-bounce">
-              <CheckCircle2 className="w-16 h-16 text-white" />
+    <div className="min-h-screen bg-gradient-to-b from-primary/10 via-background to-secondary/10 flex items-center justify-center p-4 py-12">
+      <div className="max-w-3xl w-full space-y-8">
+        {/* Main Thank You Card */}
+        <Card className="text-center p-8 md:p-12 shadow-2xl border-2 border-primary/20">
+          <div className="mb-8">
+            <div className="w-20 h-20 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-6">
+              <Heart className="w-12 h-12 text-primary fill-primary" />
             </div>
-            <h1 className="text-4xl font-bold text-foreground mb-4">
-              Mensagem Enviada com Sucesso! 🎉
+            
+            <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
+              💛 Obrigada por confiar em nós
             </h1>
-            <p className="text-xl text-muted-foreground mb-2">
-              Obrigada por entrar em contato conosco!
+            
+            <p className="text-lg text-muted-foreground leading-relaxed mb-6 max-w-2xl mx-auto">
+              Você acaba de dar um passo importante para entender melhor o desenvolvimento visual do seu filho.
             </p>
-            <p className="text-lg text-muted-foreground">
-              Recebemos sua mensagem e retornaremos o mais breve possível.
+            
+            <p className="text-base text-muted-foreground leading-relaxed mb-8 max-w-2xl mx-auto">
+              Este material foi preparado com muito cuidado para orientar, acolher e ajudar você a observar sinais importantes no dia a dia — sempre com carinho e respeito ao tempo de cada criança.
             </p>
+            
+            <div className="bg-accent/50 p-6 rounded-xl mb-6">
+              <p className="text-sm font-medium text-foreground mb-3">
+                👉 Clique abaixo para baixar seu e-book:
+              </p>
+              <p className="text-lg font-bold text-primary mb-4">
+                📘 Desvendando o Mundo com Novos Olhos
+              </p>
+              <a href="/ebook-desvendando-o-mundo-v5.pdf" download className="inline-block">
+                <Button size="lg" className="rounded-full px-8 text-lg h-14 bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all">
+                  <Download className="mr-3 w-6 h-6" />
+                  Baixar agora
+                </Button>
+              </a>
+            </div>
           </div>
+        </Card>
 
-          <div className="bg-accent/50 p-6 rounded-xl mb-6">
-            <p className="text-sm text-muted-foreground mb-4">
-              <strong className="text-foreground">Tempo de resposta:</strong> Geralmente respondemos em até 24 horas úteis.
-            </p>
-            <p className="text-sm text-muted-foreground">
-              <strong className="text-foreground">Urgência?</strong> Entre em contato diretamente pelo WhatsApp para atendimento mais rápido.
-            </p>
+        {/* Support Group Invitation */}
+        <Card className="p-8 md:p-10 shadow-xl border-2 border-secondary/30 bg-gradient-to-br from-secondary/5 to-background">
+          <div className="text-center mb-6">
+            <div className="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Users className="w-10 h-10 text-secondary" />
+            </div>
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
+              Você não está sozinha 💬
+            </h2>
           </div>
+          
+          <p className="text-base text-muted-foreground leading-relaxed mb-6 text-center max-w-xl mx-auto">
+            Criamos um <strong className="text-foreground">Grupo de Apoio para Mães</strong> que estão vivendo desafios semelhantes.
+          </p>
+          
+          <div className="bg-background/80 p-6 rounded-xl mb-6">
+            <p className="text-sm font-medium text-foreground mb-3">
+              Esse espaço é para:
+            </p>
+            <ul className="space-y-2 text-left max-w-md mx-auto">
+              <li className="flex items-start gap-2 text-muted-foreground">
+                <span className="text-primary font-bold">✓</span>
+                <span>Troca de experiências</span>
+              </li>
+              <li className="flex items-start gap-2 text-muted-foreground">
+                <span className="text-primary font-bold">✓</span>
+                <span>Orientações gerais</span>
+              </li>
+              <li className="flex items-start gap-2 text-muted-foreground">
+                <span className="text-primary font-bold">✓</span>
+                <span>Acolhimento emocional</span>
+              </li>
+            </ul>
+          </div>
+          
+          <div className="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded-r-lg mb-6">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5" />
+              <p className="text-sm text-yellow-800">
+                <strong>Importante:</strong> O grupo não substitui avaliação profissional e não realizamos análises individuais de casos.
+              </p>
+            </div>
+          </div>
+          
+          <div className="text-center">
+            <p className="text-sm font-medium text-foreground mb-4">
+              👉 Clique aqui para entrar no grupo
+            </p>
+            <a href="https://chat.whatsapp.com/LINK_DO_GRUPO" target="_blank" rel="noopener noreferrer">
+              <Button size="lg" className="rounded-full px-8 text-lg h-14 bg-secondary text-secondary-foreground hover:bg-secondary/90 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all">
+                <Users className="mr-3 w-6 h-6" />
+                Entrar no grupo
+              </Button>
+            </a>
+          </div>
+        </Card>
 
+        {/* Back to Home */}
+        <div className="text-center">
           <a href="/" className="inline-block">
-            <Button size="lg" className="mb-4">
+            <Button variant="outline" size="lg" className="rounded-full px-8">
               Voltar para o Site
             </Button>
           </a>
-        </Card>
-
-        {/* Next Steps */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* WhatsApp Card */}
-          <Card className="hover:shadow-lg transition-shadow border-l-4 border-l-green-500">
-            <CardContent className="p-6">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-[#25D366] rounded-full flex items-center justify-center flex-shrink-0">
-                  <Phone className="w-6 h-6 text-white" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-lg font-bold text-foreground mb-2">
-                    Precisa de Atendimento Rápido?
-                  </h3>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    Fale conosco diretamente pelo WhatsApp e tire suas dúvidas em tempo real.
-                  </p>
-                  <a href="https://wa.me/5562999884398" target="_blank" rel="noopener noreferrer">
-                    <Button className="w-full bg-[#25D366] hover:bg-[#20BA5A]">
-                      Chamar no WhatsApp
-                    </Button>
-                  </a>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Video Card */}
-          <Card className="hover:shadow-lg transition-shadow border-l-4 border-l-primary">
-            <CardContent className="p-6">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
-                  <Youtube className="w-6 h-6 text-white" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-lg font-bold text-foreground mb-2">
-                    Conheça Nossa Casa
-                  </h3>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    Assista ao vídeo institucional e veja como trabalhamos.
-                  </p>
-                  <a href="/#sobre">
-                    <Button variant="outline" className="w-full">
-                      Assistir Vídeo
-                    </Button>
-                  </a>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
         </div>
 
-        {/* Social Media */}
-        <Card className="bg-accent/30">
-          <CardContent className="p-8 text-center">
-            <h3 className="text-xl font-bold text-foreground mb-4">
-              Acompanhe Nosso Trabalho nas Redes Sociais
-            </h3>
-            <p className="text-muted-foreground mb-6">
-              Compartilhamos dicas, histórias inspiradoras e conteúdo educativo sobre desenvolvimento visual infantil
-            </p>
-            <div className="flex justify-center gap-4">
-              {socialLinks.map((social, idx) => (
-                <a
-                  key={idx}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`p-4 bg-background border-2 border-border rounded-full hover:border-primary transition-all hover:scale-110 ${social.color} hover:text-white group`}
-                  aria-label={social.label}
-                >
-                  <social.icon className="w-6 h-6" />
-                </a>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-
         {/* Footer Message */}
-        <div className="text-center text-sm text-muted-foreground">
-          <p className="flex items-center justify-center gap-2">
+        <div className="text-center text-sm text-muted-foreground pt-4">
+          <p className="flex items-center justify-center gap-2 flex-wrap">
             Desenvolvido com
             <Heart className="w-4 h-4 fill-red-500 text-red-500" />
             e Acessibilidade por
