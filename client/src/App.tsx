@@ -7,6 +7,9 @@ import Layout from "./components/Layout";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import NotificationDemo from "./pages/NotificationDemo";
+import EbookLanding from "./pages/EbookLanding";
+import AdminDashboard from "./pages/AdminDashboard";
+import AdminLeads from "./pages/AdminLeads";
 
 // Placeholder pages for development
 const PlaceholderPage = ({ title }: { title: string }) => (
@@ -28,9 +31,11 @@ function Router() {
         <Route path="/servicos" component={() => <PlaceholderPage title="Nossos Serviços" />} />
         <Route path="/blog" component={() => <PlaceholderPage title="Blog Educativo" />} />
         <Route path="/videos" component={() => <PlaceholderPage title="Galeria de Vídeos" />} />
-        <Route path="/ebook" component={() => <PlaceholderPage title="E-book Gratuito" />} />
+        <Route path="/ebook" component={EbookLanding} />
         <Route path="/contato" component={() => <PlaceholderPage title="Fale Conosco" />} />
         <Route path="/notificacoes" component={NotificationDemo} />
+        <Route path="/admin" component={AdminDashboard} />
+        <Route path="/admin/leads" component={AdminLeads} />
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />
       </Switch>

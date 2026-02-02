@@ -221,7 +221,19 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           
           <div className="border-t border-border pt-8 text-center text-xs text-muted-foreground">
             <p>&copy; 2026 Casa Érika Tanuri. Todos os direitos reservados. CREFITO 19-36518F.</p>
-            <p className="mt-2">Desenvolvido com ❤️ e Acessibilidade.</p>
+            <p className="mt-2 flex items-center justify-center gap-1 flex-wrap">
+              Desenvolvido com
+              <span className="text-red-500">❤️</span>
+              e Acessibilidade por
+              <a
+                href="https://www.comunica4you.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold hover:text-primary transition-colors underline"
+              >
+                Comunica 4 You - Marketing Médico
+              </a>
+            </p>
           </div>
         </div>
       </footer>

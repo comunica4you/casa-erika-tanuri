@@ -1,9 +1,11 @@
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
-import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { publicProcedure, protectedProcedure, adminProcedure, router } from "./_core/trpc";
 import { z } from "zod";
 import * as notificationsDb from "./notifications";
+import * as contactMessagesDb from "./contactMessages";
+import * as leadsDb from "./leads";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -50,6 +52,90 @@ export const appRouter = router({
       )
       .mutation(async ({ input }) => {
         return await notificationsDb.createNotification(input);
+      }),
+  }),
+
+  contactMessages: router({
+    // Public endpoint to submit contact form
+    create: publicProcedure
+      .input(
+        z.object({
+          name: z.string().min(2, "Nome deve ter pelo menos 2 caracteres"),
+          email: z.string().email("Email inválido"),
+          message: z.string().min(10, "Mensagem deve ter pelo menos 10 caracteres"),
+        })
+      )
+      .mutation(async ({ input }) => {
+        return await contactMessagesDb.createContactMessage(input);
+      }),
+    
+    // Admin-only endpoints
+    list: adminProcedure.query(async () => {
+      return await contactMessagesDb.getAllContactMessages();
+    }),
+    unreadCount: adminProcedure.query(async () => {
+      return await contactMessagesDb.getUnreadMessagesCount();
+    }),
+    unrepliedCount: adminProcedure.query(async () => {
+      return await contactMessagesDb.getUnrepliedMessagesCount();
+    }),
+    markAsRead: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        return await contactMessagesDb.markMessageAsRead(input.id);
+      }),
+    markAsReplied: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        return await contactMessagesDb.markMessageAsReplied(input.id);
+      }),
+    delete: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        return await contactMessagesDb.deleteContactMessage(input.id);
+      }),
+  }),
+
+  leads: router({
+    // Public endpoint to capture leads
+    create: publicProcedure
+      .input(
+        z.object({
+          name: z.string().min(2, "Nome deve ter pelo menos 2 caracteres"),
+          email: z.string().email("Email inválido"),
+          whatsapp: z.string().optional(),
+          source: z.string().default("ebook"),
+        })
+      )
+      .mutation(async ({ input }) => {
+        // Check if email already exists
+        const exists = await leadsDb.emailExists(input.email);
+        if (exists) {
+          return { success: true, alreadyExists: true };
+        }
+        await leadsDb.createLead(input);
+        return { success: true, alreadyExists: false };
+      }),
+    
+    // Admin-only endpoints
+    list: adminProcedure.query(async () => {
+      return await leadsDb.getAllLeads();
+    }),
+    count: adminProcedure.query(async () => {
+      return await leadsDb.getLeadsCount();
+    }),
+    uncontactedCount: adminProcedure.query(async () => {
+      return await leadsDb.getUncontactedLeadsCount();
+    }),
+    markAsContacted: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        return await leadsDb.markLeadAsContacted(input.id);
+      }),
+    delete: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        return await leadsDb.deleteLead(input.id);
       }),
   }),
 });

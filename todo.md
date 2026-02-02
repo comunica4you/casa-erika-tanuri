@@ -33,3 +33,26 @@
 - [ ] Galeria de vídeos educativos
 - [ ] Sistema de depoimentos com moderação
 - [ ] Painel administrativo para gerenciar conteúdo
+
+## Painel Administrativo (Em Progresso)
+- [ ] Tabela de mensagens de contato no banco de dados
+- [ ] API de mensagens de contato (criar, listar, marcar como lida)
+- [ ] Dashboard administrativo com métricas
+- [ ] Página de gerenciamento de notificações
+- [ ] Página de visualização de mensagens de contato
+- [ ] Integração do formulário de contato com backend
+- [ ] Controle de acesso (apenas admin)
+- [ ] Testes unitários do painel admin
+
+## Landing Page do E-book (Concluído)
+- [x] Tabela de leads no banco de dados
+- [x] API de captura de leads
+- [x] Landing page com formulário de captura
+- [x] Página de visualização de leads no painel admin
+- [x] Integração com download automático do e-book
+- [ ] Email de confirmação (opcional)
+- [ ] Testes da landing page
+
+## Rodapé e Créditos
+- [x] Adicionar rodapé com créditos da Comunica 4 You
+- [x] Link para https://www.comunica4you.com/
