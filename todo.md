@@ -83,3 +83,8 @@
 - [x] Remover "visual" de "Dislexia visual" (deixar apenas "Dislexia")
 - [x] Corrigir "CVI" para "DVC" (Deficiência Visual Cortical)
 - [x] Adicionar seção sobre Neuromodulação/TDCS e Plasticidade Neural
+
+## Correções Finais Mobile e Conteúdo (Rodada 2)
+- [x] Corrigir posicionamento do bloco "Excelência" no mobile (mover mais para baixo)
+- [x] Gerar novo amigurumi com bengala de cego para Orientação e Mobilidade
+- [x] Remover "visual" do final da frase em Distúrbios de Aprendizagem (já corrigido anteriormente)

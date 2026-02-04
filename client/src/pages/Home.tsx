@@ -147,7 +147,7 @@ export default function Home() {
               </div>
               
               {/* Floating Badge */}
-              <div className="absolute bottom-2 left-2 md:-bottom-6 md:-left-6 bg-white p-3 md:p-4 rounded-xl md:rounded-[2rem] shadow-xl animate-bounce-slow border border-primary/10">
+              <div className="absolute -bottom-16 left-1/2 -translate-x-1/2 md:bottom-auto md:left-auto md:translate-x-0 md:-bottom-6 md:-left-6 bg-white p-3 md:p-4 rounded-xl md:rounded-[2rem] shadow-xl animate-bounce-slow border border-primary/10">
                 <div className="flex items-center gap-3">
                   <div className="bg-primary/20 p-2 rounded-full">
                     <Star className="w-6 h-6 text-primary fill-primary" />
@@ -371,8 +371,8 @@ export default function Home() {
               <div className="h-48 overflow-hidden bg-primary/10 relative flex items-center justify-center p-6">
                  <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
                  <img 
-                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032417731/qLasqMwlOGhPvbgv.png" 
-                  alt="Boneco caminhando" 
+                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032417731/sfvxdosudUuWKwrw.png" 
+                  alt="Amigurumi com bengala de cego" 
                   className="h-32 w-auto drop-shadow-xl transform group-hover:scale-110 transition-transform duration-500"
                 />
               </div>
