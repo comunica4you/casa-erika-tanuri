@@ -88,3 +88,8 @@
 - [x] Corrigir posicionamento do bloco "Excelência" no mobile (mover mais para baixo)
 - [x] Gerar novo amigurumi com bengala de cego para Orientação e Mobilidade
 - [x] Remover "visual" do final da frase em Distúrbios de Aprendizagem (já corrigido anteriormente)
+
+## Amigurumis Personalizados
+- [x] Gerar amigurumi para Terapia Ocupacional
+- [x] Gerar amigurumi para Neuromodulação/TDCS
+- [x] Atualizar site com novos amigurumis

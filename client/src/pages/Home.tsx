@@ -389,14 +389,14 @@ export default function Home() {
 
              {/* Service 5 */}
              <Card className="border-none shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 overflow-hidden group bg-accent/10">
-              <div className="h-48 overflow-hidden bg-secondary/20 relative">
-                 <img 
-                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032417731/pMkaGoucetcmmdjz.jpg" 
-                  alt="Terapia Ocupacional" 
-                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
-                />
-                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
-              </div>
+               <div className="h-48 overflow-hidden bg-secondary/20 relative flex items-center justify-center p-6">
+                 <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                  <img 
+                   src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032417731/vomHcpSVLfDaDJpQ.png" 
+                   alt="Amigurumi fazendo atividade de terapia ocupacional" 
+                   className="h-32 w-auto drop-shadow-xl transform group-hover:scale-110 transition-transform duration-500"
+                 />
+               </div>
               <CardContent className="p-6">
                 <h3 className="text-xl font-bold text-foreground mb-2 flex items-center gap-2">
                   <Activity className="w-5 h-5 text-primary" />
@@ -431,14 +431,14 @@ export default function Home() {
 
              {/* Service 7 - Neuromodulação/TDCS */}
              <Card className="border-none shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 overflow-hidden group bg-accent/10">
-              <div className="h-48 overflow-hidden bg-secondary/20 relative">
-                 <img 
-                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032417731/tETeMmRHBeKOkcat.jpg" 
-                  alt="Neuromodulação TDCS" 
-                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
-                />
-                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
-              </div>
+              <div className="h-48 overflow-hidden bg-secondary/20 relative flex items-center justify-center p-6">
+                 <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                  <img 
+                   src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032417731/HrYcTFUBvhkYbuFG.png" 
+                   alt="Amigurumi com headband de neuromodulação TDCS" 
+                   className="h-32 w-auto drop-shadow-xl transform group-hover:scale-110 transition-transform duration-500"
+                 />
+               </div>
               <CardContent className="p-6">
                 <h3 className="text-xl font-bold text-foreground mb-2 flex items-center gap-2">
                   <Zap className="w-5 h-5 text-primary" />
