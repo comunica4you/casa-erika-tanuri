@@ -14,7 +14,8 @@ import {
   PlayCircle,
   Glasses,
   Activity,
-  MapPin
+  MapPin,
+  Zap
 } from "lucide-react";
 import { Link } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -73,7 +74,7 @@ export default function Home() {
         {/* Background Image */}
         <div className="absolute inset-0 z-0 opacity-30">
           <img 
-            src="/images/amigurumi-hero-bg.png" 
+            src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032417731/lVqsEpKicJHVWIsz.png" 
             alt="Fundo suave de amigurumi" 
             className="w-full h-full object-cover"
           />
@@ -134,7 +135,7 @@ export default function Home() {
             <div className="relative animate-in slide-in-from-right duration-1000 delay-200">
               <div className="relative rounded-[2rem] overflow-hidden shadow-2xl border-8 border-white transform rotate-2 hover:rotate-0 transition-transform duration-500 group">
                 <img 
-                  src="/images/terapia-1.jpg" 
+                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032417731/vBWByiKakRlUaGff.jpg" 
                   alt="Criança em terapia visual na Casa Érika Tanuri" 
                   className="w-full h-auto object-cover aspect-[4/3] group-hover:scale-105 transition-transform duration-700"
                 />
@@ -146,7 +147,7 @@ export default function Home() {
               </div>
               
               {/* Floating Badge */}
-              <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-[2rem] shadow-xl animate-bounce-slow border border-primary/10">
+              <div className="absolute bottom-2 left-2 md:-bottom-6 md:-left-6 bg-white p-3 md:p-4 rounded-xl md:rounded-[2rem] shadow-xl animate-bounce-slow border border-primary/10">
                 <div className="flex items-center gap-3">
                   <div className="bg-primary/20 p-2 rounded-full">
                     <Star className="w-6 h-6 text-primary fill-primary" />
@@ -307,7 +308,7 @@ export default function Home() {
               <div className="h-48 overflow-hidden bg-secondary/20 relative flex items-center justify-center p-6">
                  <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
                  <img 
-                  src="/images/amigurumi-eye-brand.png" 
+                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032417731/nYSbUZlusvfijYNI.png" 
                   alt="Olho de Amigurumi" 
                   className="h-32 w-auto drop-shadow-xl transform group-hover:scale-110 transition-transform duration-500"
                 />
@@ -328,7 +329,7 @@ export default function Home() {
               <div className="h-48 overflow-hidden bg-primary/10 relative flex items-center justify-center p-6">
                  <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
                  <img 
-                  src="/images/amigurumi-patch-doll.png" 
+                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032417731/XgWteBYlSCGoxRrB.png" 
                   alt="Boneco com tapa-olho" 
                   className="h-32 w-auto drop-shadow-xl transform group-hover:scale-110 transition-transform duration-500"
                 />
@@ -339,7 +340,7 @@ export default function Home() {
                   Estimulação Neurovisual
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Tratamento focado na conexão entre olhos e cérebro. Ideal para casos de CVI (Deficiência Visual Cortical) e atrasos no desenvolvimento.
+                  Tratamento focado na conexão entre olhos e cérebro. Ideal para casos de DVC (Deficiência Visual Cortical) e atrasos no desenvolvimento.
                 </p>
               </CardContent>
             </Card>
@@ -349,7 +350,7 @@ export default function Home() {
               <div className="h-48 overflow-hidden bg-secondary/20 relative flex items-center justify-center p-6">
                  <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
                  <img 
-                  src="/images/amigurumi-reading-doll.png" 
+                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032417731/DHXwTawSiASXmIYB.png" 
                   alt="Boneco lendo" 
                   className="h-32 w-auto drop-shadow-xl transform group-hover:scale-110 transition-transform duration-500"
                 />
@@ -360,7 +361,7 @@ export default function Home() {
                   Distúrbios de Aprendizagem
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Avaliação e intervenção em dificuldades de leitura e escrita relacionadas à visão, incluindo Síndrome de Irlen e Dislexia visual.
+                  Avaliação e intervenção em dificuldades de leitura e escrita relacionadas à visão, incluindo Síndrome de Irlen e Dislexia.
                 </p>
               </CardContent>
             </Card>
@@ -370,7 +371,7 @@ export default function Home() {
               <div className="h-48 overflow-hidden bg-primary/10 relative flex items-center justify-center p-6">
                  <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
                  <img 
-                  src="/images/amigurumi-walking-doll.png" 
+                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032417731/qLasqMwlOGhPvbgv.png" 
                   alt="Boneco caminhando" 
                   className="h-32 w-auto drop-shadow-xl transform group-hover:scale-110 transition-transform duration-500"
                 />
@@ -388,13 +389,13 @@ export default function Home() {
 
              {/* Service 5 */}
              <Card className="border-none shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 overflow-hidden group bg-accent/10">
-              <div className="h-48 overflow-hidden bg-secondary/20 relative flex items-center justify-center p-6">
-                 <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+              <div className="h-48 overflow-hidden bg-secondary/20 relative">
                  <img 
-                  src="/images/amigurumi-baby.png" 
-                  alt="Bebê amigurumi" 
-                  className="h-32 w-auto drop-shadow-xl transform group-hover:scale-110 transition-transform duration-500"
+                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032417731/pMkaGoucetcmmdjz.jpg" 
+                  alt="Terapia Ocupacional" 
+                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
                 />
+                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
               </div>
               <CardContent className="p-6">
                 <h3 className="text-xl font-bold text-foreground mb-2 flex items-center gap-2">
@@ -412,7 +413,7 @@ export default function Home() {
               <div className="h-48 overflow-hidden bg-primary/10 relative flex items-center justify-center p-6">
                  <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
                  <img 
-                  src="/images/amigurumi-brain.png" 
+                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032417731/EGrqlJpLcoAvPbMM.png" 
                   alt="Cérebro amigurumi" 
                   className="h-32 w-auto drop-shadow-xl transform group-hover:scale-110 transition-transform duration-500"
                 />
@@ -424,6 +425,27 @@ export default function Home() {
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
                   Suporte especializado para potencializar a aprendizagem, considerando o funcionamento cerebral e visual da criança.
+                </p>
+              </CardContent>
+            </Card>
+
+             {/* Service 7 - Neuromodulação/TDCS */}
+             <Card className="border-none shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 overflow-hidden group bg-accent/10">
+              <div className="h-48 overflow-hidden bg-secondary/20 relative">
+                 <img 
+                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032417731/tETeMmRHBeKOkcat.jpg" 
+                  alt="Neuromodulação TDCS" 
+                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                />
+                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+              </div>
+              <CardContent className="p-6">
+                <h3 className="text-xl font-bold text-foreground mb-2 flex items-center gap-2">
+                  <Zap className="w-5 h-5 text-primary" />
+                  Neuromodulação / TDCS
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Técnica avançada de estimulação cerebral não invasiva que potencializa a plasticidade neural, auxiliando na reabilitação visual e no desenvolvimento cognitivo.
                 </p>
               </CardContent>
             </Card>
@@ -459,7 +481,7 @@ export default function Home() {
                   {[
                     "10 Atividades práticas passo a passo",
                     "Cartões de alto contraste para imprimir",
-                    "Entendendo o diagnóstico (Baixa Visão, CVI)",
+                    "Entendendo o diagnóstico (Baixa Visão, DVC)",
                     "Dicas de ambiente e rotina"
                   ].map((item, i) => (
                     <li key={i} className="flex items-center gap-3 font-medium">
@@ -486,14 +508,14 @@ export default function Home() {
                 <div className="relative w-3/4 aspect-[3/4] rotate-3 hover:rotate-0 transition-all duration-500">
                   <div className="absolute inset-0 bg-black/20 rounded-2xl blur-xl transform translate-y-4"></div>
                   <img 
-                    src="/images/ebook-cover-amigurumi.png" 
+                    src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032417731/DzYPDzAQbWaoCBdV.png" 
                     alt="Capa do E-book Desvendando o Mundo" 
                     className="w-full h-full object-cover rounded-2xl shadow-2xl border-4 border-white/20 relative z-10"
                   />
                   
                   {/* Floating Badge */}
-                  <div className="absolute -top-6 -right-6 bg-secondary text-secondary-foreground w-24 h-24 rounded-full flex flex-col items-center justify-center font-bold shadow-lg animate-pulse border-4 border-white">
-                    <span className="text-2xl">GRÁTIS</span>
+                  <div className="absolute top-2 right-2 md:-top-6 md:-right-6 bg-secondary text-secondary-foreground w-20 h-20 md:w-24 md:h-24 rounded-full flex flex-col items-center justify-center font-bold shadow-lg animate-pulse border-4 border-white">
+                    <span className="text-lg md:text-2xl">GRÁTIS</span>
                   </div>
                 </div>
               </div>

@@ -75,3 +75,11 @@
 - [x] Enviar notificação automática para Dra. Érika
 - [x] Redirecionar para página de obrigado após envio
 - [x] Adicionar validação de campos
+
+## Correções Mobile e Conteúdo
+- [x] Corrigir palavra "GRÁTIS" cortada no mobile
+- [x] Adicionar imagem em terapia (falta visual)
+- [x] Corrigir sobreposição do bloco "Excelência" na foto da Érika
+- [x] Remover "visual" de "Dislexia visual" (deixar apenas "Dislexia")
+- [x] Corrigir "CVI" para "DVC" (Deficiência Visual Cortical)
+- [x] Adicionar seção sobre Neuromodulação/TDCS e Plasticidade Neural
