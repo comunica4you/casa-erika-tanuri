@@ -93,3 +93,9 @@
 - [x] Gerar amigurumi para Terapia Ocupacional
 - [x] Gerar amigurumi para Neuromodulação/TDCS
 - [x] Atualizar site com novos amigurumis
+
+## Ajustes Visuais
+- [x] Ajustar z-index do badge GRÁTIS na seção do e-book para ficar na frente da imagem
+
+## FAQ (Perguntas Frequentes)
+- [x] Adicionar seção de FAQ na página inicial com perguntas comuns sobre reabilitação visual infantil

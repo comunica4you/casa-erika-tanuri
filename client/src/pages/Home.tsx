@@ -514,7 +514,7 @@ export default function Home() {
                   />
                   
                   {/* Floating Badge */}
-                  <div className="absolute top-2 right-2 md:-top-6 md:-right-6 bg-secondary text-secondary-foreground w-20 h-20 md:w-24 md:h-24 rounded-full flex flex-col items-center justify-center font-bold shadow-lg animate-pulse border-4 border-white">
+                  <div className="absolute top-2 right-2 md:-top-6 md:-right-6 bg-secondary text-secondary-foreground w-20 h-20 md:w-24 md:h-24 rounded-full flex flex-col items-center justify-center font-bold shadow-lg animate-pulse border-4 border-white z-20">
                     <span className="text-lg md:text-2xl">GRÁTIS</span>
                   </div>
                 </div>
@@ -573,6 +573,78 @@ export default function Home() {
                 </CardContent>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ SECTION */}
+      <section id="faq" className="py-24 bg-background">
+        <div className="container">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="text-primary font-bold tracking-wider uppercase text-sm">Perguntas Frequentes</span>
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mt-2">Dúvidas Comuns sobre Reabilitação Visual Infantil</h2>
+            <p className="text-muted-foreground mt-4 text-lg">
+              Reunimos as principais questões que recebemos de mães e pais para ajudá-lo a entender melhor nosso trabalho.
+            </p>
+          </div>
+
+          <div className="max-w-4xl mx-auto space-y-4">
+            {[
+              {
+                question: "Quais são os sinais de alerta de problemas visuais em bebês e crianças?",
+                answer: "Alguns sinais importantes incluem: não seguir objetos com o olhar após 3 meses, não fixar o olhar no rosto dos pais, estrabismo persistente após 6 meses, sensibilidade excessiva à luz, aproximar muito os objetos dos olhos, inclinação constante da cabeça, esfregar os olhos frequentemente, ou atraso no desenvolvimento motor. Se observar qualquer um desses sinais, é importante buscar avaliação especializada."
+              },
+              {
+                question: "Qual a diferença entre baixa visão e cegueira?",
+                answer: "A baixa visão é uma condição em que a pessoa tem redução significativa da capacidade visual que não pode ser totalmente corrigida com óculos, lentes de contato ou cirurgia, mas ainda possui visão residual útil. Já a cegueira é caracterizada pela ausência total ou quase total de visão. Ambas as condições se beneficiam de reabilitação visual especializada, que ensina a criança a usar ao máximo sua capacidade visual residual."
+              },
+              {
+                question: "Quando devo procurar um especialista em reabilitação visual?",
+                answer: "Recomendamos buscar avaliação especializada assim que houver suspeita ou diagnóstico de alteração visual, independentemente da idade da criança. Quanto mais cedo iniciar a reabilitação, melhores os resultados, pois aproveitamos a plasticidade cerebral infantil. Mesmo bebês de poucos meses podem se beneficiar de estimulação visual adequada."
+              },
+              {
+                question: "Como funciona a reabilitação visual?",
+                answer: "A reabilitação visual é um processo terapêutico que ensina a criança a usar sua visão residual de forma eficiente. Utilizamos técnicas de estimulação visual, treino de habilidades visuais, adaptações ambientais e recursos de tecnologia assistiva. O trabalho é individualizado, respeitando as necessidades e potencialidades de cada criança, sempre em parceria com a família."
+              },
+              {
+                question: "Qual a idade ideal para começar o tratamento?",
+                answer: "Não existe idade mínima ou máxima para iniciar a reabilitação visual. Porém, quanto mais cedo começarmos, melhor, pois o cérebro infantil tem maior plasticidade neural nos primeiros anos de vida. Mesmo assim, crianças maiores, adolescentes e adultos também se beneficiam significativamente do processo de reabilitação visual."
+              },
+              {
+                question: "Quanto tempo dura o tratamento e qual a frequência das sessões?",
+                answer: "A duração e frequência variam conforme cada caso. Geralmente, recomendamos sessões semanais ou quinzenais, com duração de 45 a 60 minutos. O tempo total de tratamento depende da condição visual, idade da criança, objetivos estabelecidos e resposta à terapia. Durante a avaliação inicial, elaboramos um plano terapêutico personalizado com estimativa de tempo e frequência."
+              },
+              {
+                question: "O que é Deficiência Visual Cortical (DVC)?",
+                answer: "A Deficiência Visual Cortical (DVC), também chamada de CVI (Cortical Visual Impairment), é uma alteração visual causada por lesão ou disfunção nas áreas cerebrais responsáveis pelo processamento visual. Os olhos funcionam normalmente, mas o cérebro tem dificuldade em interpretar as informações visuais. É uma das principais causas de deficiência visual em crianças e responde muito bem à reabilitação visual especializada."
+              },
+              {
+                question: "A família participa do processo de reabilitação?",
+                answer: "Sim! A participação da família é fundamental para o sucesso da reabilitação. Orientamos pais e cuidadores sobre atividades de estimulação visual que podem ser realizadas em casa, adaptações ambientais necessárias e estratégias para facilitar o desenvolvimento visual da criança no dia a dia. A continuidade do trabalho em casa potencializa os resultados obtidos nas sessões."
+              }
+            ].map((faq, index) => (
+              <details key={index} className="group bg-white rounded-2xl shadow-md hover:shadow-lg transition-all overflow-hidden border border-primary/10">
+                <summary className="cursor-pointer p-6 font-bold text-lg text-foreground flex items-center justify-between hover:bg-primary/5 transition-colors">
+                  <span className="pr-4">{faq.question}</span>
+                  <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 group-open:rotate-90 transition-transform" />
+                </summary>
+                <div className="px-6 pb-6 text-muted-foreground leading-relaxed">
+                  {faq.answer}
+                </div>
+              </details>
+            ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <p className="text-muted-foreground mb-6">
+              Ainda tem dúvidas? Estamos aqui para ajudar!
+            </p>
+            <a href="https://wa.me/5562999884398" target="_blank" rel="noopener noreferrer">
+              <Button size="lg" className="rounded-full px-8 text-lg h-14 shadow-lg">
+                Falar com a Dra. Érika
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
+            </a>
           </div>
         </div>
       </section>
