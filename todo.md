@@ -114,3 +114,6 @@
 ## Correções de SEO - Página /sobre
 - [x] Adicionar títulos H2 na página /sobre para melhor estruturação (4 títulos H2 adicionados)
 - [x] Ajustar document.title da página /sobre para ter entre 30-60 caracteres (36 caracteres: "Sobre Nós | Casa Érika Tanuri")
+
+## Atualização de Imagens
+- [x] Substituir foto placeholder da Dra. Érika na página /sobre pela foto profissional real

@@ -163,7 +163,7 @@ export default function Sobre() {
               <div className="relative">
                 <div className="absolute -top-10 -left-10 w-40 h-40 bg-secondary/30 rounded-full blur-2xl"></div>
                 <img 
-                  src="/images/erika-perfil.jpg" 
+                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032417731/ICauWqccVgwiAzKG.png" 
                   alt="Dra. Érika Tanuri" 
                   className="rounded-[2rem] shadow-2xl w-full h-auto object-cover relative z-10 aspect-[3/4]"
                 />
