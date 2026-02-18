@@ -15,7 +15,9 @@ import {
   Glasses,
   Activity,
   MapPin,
-  Zap
+  Zap,
+  HeartPulse,
+  Sparkles
 } from "lucide-react";
 import { Link } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -274,15 +276,17 @@ export default function Home() {
                   <h4 className="font-bold text-foreground mb-2">Formação e Especializações:</h4>
                   <ul className="space-y-1 list-disc list-inside">
                     <li>Ortóptica e Ciências da Visão (Celso Lisboa)</li>
+                    <li>Ludoterapia</li>
                     <li>A Criança com Baixa Visão e Deficiência Múltipla (Perkins School, EUA)</li>
                     <li>Distúrbios de Aprendizagem Relacionados à Visão / Síndrome de Irlen</li>
-                    <li>Orientação e Mobilidade (CRER)</li>
-                    <li>Métodos ABA, PECS e Hanen Program</li>
+                    <li>Orientação e Mobilidade, Treino de Adaptação de Auxílios Ópticos</li>
+                    <li>Métodos ABA, PECS e Programa Hanen</li>
+                    <li>Neuromodulação TDCs</li>
                   </ul>
                 </div>
 
                 <p className="italic text-primary font-medium">
-                  "Minha missão é levar desenvolvimento e alívio aos pais. Que eles sintam confiança e esperança."
+                  "Minha missão é levar desenvolvimento e alívio aos pacientes e seus pais. Focados no presente, sem tirar os olhos do futuro."
                 </p>
               </div>
             </div>
@@ -446,6 +450,90 @@ export default function Home() {
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
                   Técnica avançada de estimulação cerebral não invasiva que potencializa a plasticidade neural, auxiliando na reabilitação visual e no desenvolvimento cognitivo.
+                </p>
+              </CardContent>
+            </Card>
+
+             {/* Service 8 - Musicoterapia */}
+             <Card className="border-none shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 overflow-hidden group bg-accent/10">
+              <div className="h-48 overflow-hidden bg-primary/10 relative flex items-center justify-center p-6">
+                 <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                 <img 
+                  src="https://private-us-east-1.manuscdn.com/sessionFile/Au56RvEXWuEDyATXP8nG6M/sandbox/qONZhcx4moWawLTCORzGba-img-1_1771436614000_na1fn_YW1pZ3VydW1pLW11c2ljb3RlcmFwaWE.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvQXU1NlJ2RVhXdUVEeUFUWFA4bkc2TS9zYW5kYm94L3FPTlpoY3g0bW9XYXdMVENPUnpHYmEtaW1nLTFfMTc3MTQzNjYxNDAwMF9uYTFmbl9ZVzFwWjNWeWRXMXBMVzExYzJsamIzUmxjbUZ3YVdFLnBuZz94LW9zcy1wcm9jZXNzPWltYWdlL3Jlc2l6ZSx3XzE5MjAsaF8xOTIwL2Zvcm1hdCx3ZWJwL3F1YWxpdHkscV84MCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODc2MTYwMH19fV19&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=ccHpDAa8YAdreRvJ6g2xZ0y9Nj1AXW9SWsBkF4Oh~uPXNFEQn~Uq0nG-14MW7wcC0QdDdNy1xsv-I0CRLpVfpcBsKfNW78KZJ-Lf56C8KLKBplkeIDbIVg1oC5VZpKWw4wTx74mNO9opftPbQlgfCmDYpGzWeChmr7L7Zsol0YHEDVjnqryecTSDaFonyOH0Gc3Bw09bSxOv~tZFxJOeO6lClCotjHCytuw-4yS15VxnfTeLLwS~FY9vLPpBA6C49KC9vJINe7EZ66DBE7lkHphY-qyjNHs9UAGrMxKc~DyTjSKDMdqHBgJYR8j9mDggCuF9lhQbmW9m5R7gNwv9jQ__" 
+                  alt="Amigurumi com fones de ouvido e violão" 
+                  className="h-32 w-auto drop-shadow-xl transform group-hover:scale-110 transition-transform duration-500"
+                />
+               </div>
+              <CardContent className="p-6">
+                <h3 className="text-xl font-bold text-foreground mb-2 flex items-center gap-2">
+                  <Music className="w-5 h-5 text-primary" />
+                  Musicoterapia / Terapia do Som
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Utilização terapêutica da música e do som para estimular o desenvolvimento sensorial, emocional e cognitivo da criança.
+                </p>
+              </CardContent>
+            </Card>
+
+             {/* Service 9 - Psicologia */}
+             <Card className="border-none shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 overflow-hidden group bg-accent/10">
+              <div className="h-48 overflow-hidden bg-secondary/20 relative flex items-center justify-center p-6">
+                 <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                 <img 
+                  src="https://private-us-east-1.manuscdn.com/sessionFile/Au56RvEXWuEDyATXP8nG6M/sandbox/qONZhcx4moWawLTCORzGba-img-2_1771436625000_na1fn_YW1pZ3VydW1pLXBzaWNvbG9naWE.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvQXU1NlJ2RVhXdUVEeUFUWFA4bkc2TS9zYW5kYm94L3FPTlpoY3g0bW9XYXdMVENPUnpHYmEtaW1nLTJfMTc3MTQzNjYyNTAwMF9uYTFmbl9ZVzFwWjNWeWRXMXBMWEJ6YVdOdmJHOW5hV0UucG5nP3gtb3NzLXByb2Nlc3M9aW1hZ2UvcmVzaXplLHdfMTkyMCxoXzE5MjAvZm9ybWF0LHdlYnAvcXVhbGl0eSxxXzgwIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJBV1M6RXBvY2hUaW1lIjoxNzk4NzYxNjAwfX19XX0_&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=Rq7aWaRulfiSg4ce6aoBCxfYdKEoCI3czcrCaIadtkyW8m1t4aixfQ1aRNkJVZUbr2k0ClxVKNmnCcoDlgcHchIqR0~pCAmJSvk-DskKuAlGSn5GrpAgfY0zTgG9uXHvogy5fwuvlOHffC~VohG~TPKD6vqPfbra0u~f-e29K1Kj1h8TIf8Y1xhQ9JuFKNj9CeM0rPHU98xQJ99VKogm2MuYAkkFoveS6DHxDfGrQSPKgfePk~G0Ql~IbbwllLjEVEinAQIgjiVWO-9ZiES3Ck23pHBGRD2vjYFV-wCVHMe7b-QWdr8BPjqImbDrS1mZDO~xILYw300pwg6ygpAjKw__" 
+                  alt="Amigurumi segurando coração" 
+                  className="h-32 w-auto drop-shadow-xl transform group-hover:scale-110 transition-transform duration-500"
+                />
+               </div>
+              <CardContent className="p-6">
+                <h3 className="text-xl font-bold text-foreground mb-2 flex items-center gap-2">
+                  <Heart className="w-5 h-5 text-primary" />
+                  Psicologia
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Atendimento psicológico individual e suporte parental para lidar com os desafios emocionais do desenvolvimento infantil.
+                </p>
+              </CardContent>
+            </Card>
+
+             {/* Service 10 - Psicomotricidade */}
+             <Card className="border-none shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 overflow-hidden group bg-accent/10">
+              <div className="h-48 overflow-hidden bg-primary/10 relative flex items-center justify-center p-6">
+                 <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                 <img 
+                  src="https://private-us-east-1.manuscdn.com/sessionFile/Au56RvEXWuEDyATXP8nG6M/sandbox/qONZhcx4moWawLTCORzGba-img-3_1771436618000_na1fn_YW1pZ3VydW1pLXBzaWNvbW90cmljaWRhZGU.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvQXU1NlJ2RVhXdUVEeUFUWFA4bkc2TS9zYW5kYm94L3FPTlpoY3g0bW9XYXdMVENPUnpHYmEtaW1nLTNfMTc3MTQzNjYxODAwMF9uYTFmbl9ZVzFwWjNWeWRXMXBMWEJ6YVdOdmJXOTBjbWxqYVdSaFpHVS5wbmc~eC1vc3MtcHJvY2Vzcz1pbWFnZS9yZXNpemUsd18xOTIwLGhfMTkyMC9mb3JtYXQsd2VicC9xdWFsaXR5LHFfODAiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTg3NjE2MDB9fX1dfQ__&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=Ex~JGHRz~Hl4D1GwMvaOaNX0594jq01mY4rcuDt~v5LHl9dOZ~HWU9FhkzpuyWAsixlnCBG~mLOOizgPN7MjNCjfJyT3u2DPeyl1M8qUBUeYjR1C5h-lKwuEonhaQN78WW2yQtPnTzGgpqs3ifafF87BJHQ2hTMQEQXwiCEgP-hPGlDkkUkmIM-9CFfFEvHiKGC8ZLVdqDP3upP7VikN1LgDINhR5NdWH4uPWVDxe4NUK6sV~K3vYMt-rUrLXjti0jHXh3bT0nj4zuv07GS1peWfxr5y2FvfI0CbNuhSd~i5jCQqSv8aLvkCZy6NjDXEgEGGqzBYMaBJBGAd9HLygw__" 
+                  alt="Amigurumi em pose de equilíbrio" 
+                  className="h-32 w-auto drop-shadow-xl transform group-hover:scale-110 transition-transform duration-500"
+                />
+               </div>
+              <CardContent className="p-6">
+                <h3 className="text-xl font-bold text-foreground mb-2 flex items-center gap-2">
+                  <Activity className="w-5 h-5 text-primary" />
+                  Psicomotricidade
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Desenvolvimento da coordenação motora, equilíbrio e consciência corporal, integrando movimento e cognição.
+                </p>
+              </CardContent>
+            </Card>
+
+             {/* Service 11 - Suporte Integrativo à Saúde */}
+             <Card className="border-none shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 overflow-hidden group bg-accent/10">
+              <div className="h-48 overflow-hidden bg-secondary/20 relative flex items-center justify-center p-6">
+                 <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                 <img 
+                  src="https://private-us-east-1.manuscdn.com/sessionFile/Au56RvEXWuEDyATXP8nG6M/sandbox/qONZhcx4moWawLTCORzGba-img-4_1771436625000_na1fn_YW1pZ3VydW1pLXRlcmFwaWFzLWludGVncmF0aXZhcw.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvQXU1NlJ2RVhXdUVEeUFUWFA4bkc2TS9zYW5kYm94L3FPTlpoY3g0bW9XYXdMVENPUnpHYmEtaW1nLTRfMTc3MTQzNjYyNTAwMF9uYTFmbl9ZVzFwWjNWeWRXMXBMWFJsY21Gd2FXRnpMV2x1ZEdWbmNtRjBhWFpoY3cucG5nP3gtb3NzLXByb2Nlc3M9aW1hZ2UvcmVzaXplLHdfMTkyMCxoXzE5MjAvZm9ybWF0LHdlYnAvcXVhbGl0eSxxXzgwIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJBV1M6RXBvY2hUaW1lIjoxNzk4NzYxNjAwfX19XX0_&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=t-qdPQAL8fY~2VnnBvOunJfJjGDzmt~iUjVo-0~DA4F0FZdExtRkr5Lh1MNiX6VDkLAiBJoZRLwoK3St5r-t3kzHbiBxvBZc9pcCYAWAN72gDVwnMXZJf92RgzaT6SKBOfpM0sitHgpRIe-Yp14f7jVpqCka0ibb-hzvSaK9PkpBiHmIKOUnbMqWM7dfomwLTnwosHNKNAqpwUWoJQGEEMpMTWf79zlg6g4YLfgQozGyxTnqwEhlXPgdRrCbqheTt5~ClbmAqOnCLOZlag1fHEGoX-eQP0A3D3FVXM5QeGug-fYnI7EVlxHgBJWyrV41M-o8B0qWBk~JhA__" 
+                  alt="Amigurumi com cristal e energia curativa" 
+                  className="h-32 w-auto drop-shadow-xl transform group-hover:scale-110 transition-transform duration-500"
+                />
+               </div>
+              <CardContent className="p-6">
+                <h3 className="text-xl font-bold text-foreground mb-2 flex items-center gap-2">
+                  <HeartPulse className="w-5 h-5 text-primary" />
+                  Suporte Integrativo à Saúde
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Terapias complementares como Ozonioterapia e Laserterapia para potencializar a recuperação e o bem-estar geral.
                 </p>
               </CardContent>
             </Card>

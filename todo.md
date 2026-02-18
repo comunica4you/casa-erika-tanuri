@@ -99,3 +99,14 @@
 
 ## FAQ (Perguntas Frequentes)
 - [x] Adicionar seção de FAQ na página inicial com perguntas comuns sobre reabilitação visual infantil
+
+## Alterações Solicitadas pela Dra. Érika
+- [x] Atualizar formação e especializações da Dra. Érika com lista completa
+- [x] Alterar frase de missão (Opção 2 escolhida)
+- [x] Corrigir "Terapia de recrutamento" para "Terapia ocupacional" (já estava correto)
+- [x] Corrigir "Distritos de aprendizagem" para "Distúrbios de aprendizagem" (já estava correto)
+- [x] Adicionar novo serviço: Musicoterapia / Terapia do Som
+- [x] Adicionar novo serviço: Psicologia (individual e suporte parental)
+- [x] Adicionar novo serviço: Psicomotricidade
+- [x] Adicionar novo serviço: Suporte Integrativo à Saúde (Ozonioterapia, Laserterapia)
+- [x] Gerar amigurumis para os novos serviços
