@@ -11,6 +11,7 @@ import EbookLanding from "./pages/EbookLanding";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminLeads from "./pages/AdminLeads";
 import ThankYou from "./pages/ThankYou";
+import Sobre from "./pages/Sobre";
 
 // Placeholder pages for development
 const PlaceholderPage = ({ title }: { title: string }) => (
@@ -28,7 +29,7 @@ function Router() {
     <Layout>
       <Switch>
         <Route path="/" component={Home} />
-        <Route path="/sobre" component={() => <PlaceholderPage title="Sobre a Érika" />} />
+        <Route path="/sobre" component={Sobre} />
         <Route path="/servicos" component={() => <PlaceholderPage title="Nossos Serviços" />} />
         <Route path="/blog" component={() => <PlaceholderPage title="Blog Educativo" />} />
         <Route path="/videos" component={() => <PlaceholderPage title="Galeria de Vídeos" />} />
