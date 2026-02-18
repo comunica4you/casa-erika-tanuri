@@ -522,7 +522,7 @@ export default function Home() {
               <div className="h-48 overflow-hidden bg-secondary/20 relative flex items-center justify-center p-6">
                  <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
                  <img 
-                  src="https://private-us-east-1.manuscdn.com/sessionFile/Au56RvEXWuEDyATXP8nG6M/sandbox/qONZhcx4moWawLTCORzGba-img-4_1771436625000_na1fn_YW1pZ3VydW1pLXRlcmFwaWFzLWludGVncmF0aXZhcw.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvQXU1NlJ2RVhXdUVEeUFUWFA4bkc2TS9zYW5kYm94L3FPTlpoY3g0bW9XYXdMVENPUnpHYmEtaW1nLTRfMTc3MTQzNjYyNTAwMF9uYTFmbl9ZVzFwWjNWeWRXMXBMWFJsY21Gd2FXRnpMV2x1ZEdWbmNtRjBhWFpoY3cucG5nP3gtb3NzLXByb2Nlc3M9aW1hZ2UvcmVzaXplLHdfMTkyMCxoXzE5MjAvZm9ybWF0LHdlYnAvcXVhbGl0eSxxXzgwIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJBV1M6RXBvY2hUaW1lIjoxNzk4NzYxNjAwfX19XX0_&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=t-qdPQAL8fY~2VnnBvOunJfJjGDzmt~iUjVo-0~DA4F0FZdExtRkr5Lh1MNiX6VDkLAiBJoZRLwoK3St5r-t3kzHbiBxvBZc9pcCYAWAN72gDVwnMXZJf92RgzaT6SKBOfpM0sitHgpRIe-Yp14f7jVpqCka0ibb-hzvSaK9PkpBiHmIKOUnbMqWM7dfomwLTnwosHNKNAqpwUWoJQGEEMpMTWf79zlg6g4YLfgQozGyxTnqwEhlXPgdRrCbqheTt5~ClbmAqOnCLOZlag1fHEGoX-eQP0A3D3FVXM5QeGug-fYnI7EVlxHgBJWyrV41M-o8B0qWBk~JhA__" 
+                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032417731/vXmAStMRgdLArZGG.png" 
                   alt="Amigurumi com cristal e energia curativa" 
                   className="h-32 w-auto drop-shadow-xl transform group-hover:scale-110 transition-transform duration-500"
                 />
