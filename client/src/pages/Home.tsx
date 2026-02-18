@@ -137,8 +137,8 @@ export default function Home() {
             <div className="relative animate-in slide-in-from-right duration-1000 delay-200">
               <div className="relative rounded-[2rem] overflow-hidden shadow-2xl border-8 border-white transform rotate-2 hover:rotate-0 transition-transform duration-500 group">
                 <img 
-                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032417731/vBWByiKakRlUaGff.jpg" 
-                  alt="Criança em terapia visual na Casa Érika Tanuri" 
+                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032417731/ICauWqccVgwiAzKG.png" 
+                  alt="Dra. Érika Tanuri - Especialista em Reabilitação Visual Infantil" 
                   className="w-full h-auto object-cover aspect-[4/3] group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>

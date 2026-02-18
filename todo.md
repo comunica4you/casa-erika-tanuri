@@ -117,3 +117,4 @@
 
 ## Atualização de Imagens
 - [x] Substituir foto placeholder da Dra. Érika na página /sobre pela foto profissional real
+- [x] Substituir foto da seção "Desenvolvimento Global" no hero da página inicial pela foto profissional da Dra. Érika
