@@ -15,7 +15,7 @@ import { Link } from "wouter";
 
 export default function Sobre() {
   useEffect(() => {
-    document.title = "Sobre Nós | Casa Érika Tanuri";
+    document.title = "Sobre a Casa Érika Tanuri - Reabilitação Visual";
   }, []);
 
   return (
