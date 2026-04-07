@@ -120,3 +120,6 @@
 - [x] Substituir foto da seção "Desenvolvimento Global" no hero da página inicial pela foto profissional da Dra. Érika
 - [x] Corrigir problema de carregamento da imagem do serviço "Suporte Integrativo à Saúde"
 - [x] Ajustar título da página /sobre para ter exatamente entre 30-60 caracteres (novo título: 50 caracteres - "Sobre a Casa Érika Tanuri - Reabilitação Visual")
+
+## Link de Download do E-book
+- [x] Configurar link de download do e-book para arquivo no Google Drive (ID: 1bUg6kLee52dTprVQbdGSglo7JmFMMHQR)

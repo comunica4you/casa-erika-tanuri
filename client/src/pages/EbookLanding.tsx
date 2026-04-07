@@ -24,7 +24,7 @@ export default function EbookLanding() {
       }
       setSubmitted(true);
       // Trigger download
-      window.open("/ebook-desvendando-o-mundo-v5.pdf", "_blank");
+      window.open("https://drive.google.com/uc?export=download&id=1bUg6kLee52dTprVQbdGSglo7JmFMMHQR", "_blank");
     },
     onError: (error) => {
       toast.error("Erro ao processar cadastro: " + error.message);
@@ -53,7 +53,7 @@ export default function EbookLanding() {
             <p className="text-lg text-muted-foreground mb-6">
               Seu e-book está sendo baixado automaticamente. Se o download não iniciar, clique no botão abaixo.
             </p>
-            <a href="/ebook-desvendando-o-mundo-v5.pdf" download>
+            <a href="https://drive.google.com/uc?export=download&id=1bUg6kLee52dTprVQbdGSglo7JmFMMHQR" target="_blank" rel="noopener noreferrer">
               <Button size="lg" className="mb-6">
                 <Download className="mr-2 w-5 h-5" />
                 Baixar E-book Novamente

@@ -37,7 +37,7 @@ export default function ThankYou() {
               <p className="text-lg font-bold text-primary mb-4">
                 📘 Desvendando o Mundo com Novos Olhos
               </p>
-              <a href="/ebook-desvendando-o-mundo-v5.pdf" download className="inline-block">
+              <a href="https://drive.google.com/uc?export=download&id=1bUg6kLee52dTprVQbdGSglo7JmFMMHQR" target="_blank" rel="noopener noreferrer" className="inline-block">
                 <Button size="lg" className="rounded-full px-8 text-lg h-14 bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all">
                   <Download className="mr-3 w-6 h-6" />
                   Baixar agora
