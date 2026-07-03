@@ -1,37 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { describe, it, expect } from "vitest";
 import { appRouter } from "./routers";
 import type { TrpcContext } from "./_core/context";
-
-type AuthenticatedUser = NonNullable<TrpcContext["user"]>;
 
 function createPublicContext(): TrpcContext {
   const ctx: TrpcContext = {
     user: null,
-    req: {
-      protocol: "https",
-      headers: {},
-    } as TrpcContext["req"],
-    res: {} as TrpcContext["res"],
-  };
-
-  return ctx;
-}
-
-function createAdminContext(): TrpcContext {
-  const user: AuthenticatedUser = {
-    id: 1,
-    openId: "admin-user",
-    email: "admin@example.com",
-    name: "Admin User",
-    loginMethod: "manus",
-    role: "admin",
-    createdAt: new Date(),
-    updatedAt: new Date(),
-    lastSignedIn: new Date(),
-  };
-
-  const ctx: TrpcContext = {
-    user,
     req: {
       protocol: "https",
       headers: {},
@@ -104,58 +77,50 @@ describe("leads.create", () => {
   });
 });
 
-describe("leads.list", () => {
-  it("requires admin role", async () => {
+describe("contactMessages.create", () => {
+  it("allows public users to submit contact form", async () => {
     const ctx = createPublicContext();
     const caller = appRouter.createCaller(ctx);
 
-    await expect(caller.leads.list()).rejects.toThrow();
+    const result = await caller.contactMessages.create({
+      name: "Maria Silva",
+      email: `contato-${Date.now()}@example.com`,
+      message: "Gostaria de agendar uma avaliação para meu filho.",
+    });
+
+    // Should return truthy result (created successfully)
+    expect(result).toBeTruthy();
   });
 
-  it("allows admin to list leads", async () => {
-    const ctx = createAdminContext();
-    const caller = appRouter.createCaller(ctx);
-
-    const result = await caller.leads.list();
-
-    expect(Array.isArray(result)).toBe(true);
-  });
-});
-
-describe("leads.count", () => {
-  it("requires admin role", async () => {
+  it("validates required fields", async () => {
     const ctx = createPublicContext();
     const caller = appRouter.createCaller(ctx);
 
-    await expect(caller.leads.count()).rejects.toThrow();
-  });
+    // Name too short
+    await expect(
+      caller.contactMessages.create({
+        name: "A",
+        email: "test@example.com",
+        message: "Mensagem de teste com mais de 10 caracteres",
+      })
+    ).rejects.toThrow();
 
-  it("returns leads count for admin", async () => {
-    const ctx = createAdminContext();
-    const caller = appRouter.createCaller(ctx);
+    // Invalid email
+    await expect(
+      caller.contactMessages.create({
+        name: "Test User",
+        email: "invalid-email",
+        message: "Mensagem de teste com mais de 10 caracteres",
+      })
+    ).rejects.toThrow();
 
-    const result = await caller.leads.count();
-
-    expect(typeof result).toBe("number");
-    expect(result).toBeGreaterThanOrEqual(0);
-  });
-});
-
-describe("leads.uncontactedCount", () => {
-  it("requires admin role", async () => {
-    const ctx = createPublicContext();
-    const caller = appRouter.createCaller(ctx);
-
-    await expect(caller.leads.uncontactedCount()).rejects.toThrow();
-  });
-
-  it("returns uncontacted count for admin", async () => {
-    const ctx = createAdminContext();
-    const caller = appRouter.createCaller(ctx);
-
-    const result = await caller.leads.uncontactedCount();
-
-    expect(typeof result).toBe("number");
-    expect(result).toBeGreaterThanOrEqual(0);
+    // Message too short
+    await expect(
+      caller.contactMessages.create({
+        name: "Test User",
+        email: "test@example.com",
+        message: "Curta",
+      })
+    ).rejects.toThrow();
   });
 });

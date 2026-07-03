@@ -1,4 +1,3 @@
-import { TRPCError } from "@trpc/server";
 import { ENV } from "./env";
 
 export type NotificationPayload = {
@@ -23,63 +22,33 @@ const buildEndpointUrl = (baseUrl: string): string => {
   ).toString();
 };
 
-const validatePayload = (input: NotificationPayload): NotificationPayload => {
-  if (!isNonEmptyString(input.title)) {
-    throw new TRPCError({
-      code: "BAD_REQUEST",
-      message: "Notification title is required.",
-    });
-  }
-  if (!isNonEmptyString(input.content)) {
-    throw new TRPCError({
-      code: "BAD_REQUEST",
-      message: "Notification content is required.",
-    });
-  }
-
-  const title = trimValue(input.title);
-  const content = trimValue(input.content);
-
-  if (title.length > TITLE_MAX_LENGTH) {
-    throw new TRPCError({
-      code: "BAD_REQUEST",
-      message: `Notification title must be at most ${TITLE_MAX_LENGTH} characters.`,
-    });
-  }
-
-  if (content.length > CONTENT_MAX_LENGTH) {
-    throw new TRPCError({
-      code: "BAD_REQUEST",
-      message: `Notification content must be at most ${CONTENT_MAX_LENGTH} characters.`,
-    });
-  }
-
-  return { title, content };
-};
-
 /**
- * Dispatches a project-owner notification through the Manus Notification Service.
- * Returns `true` if the request was accepted, `false` when the upstream service
- * cannot be reached (callers can fall back to email/slack). Validation errors
- * bubble up as TRPC errors so callers can fix the payload.
+ * Dispatches a project-owner notification.
+ * Returns `true` if the request was accepted, `false` when the service
+ * is not configured or cannot be reached.
+ * 
+ * When running standalone (without Manus), this will simply log the
+ * notification to console and return false gracefully.
  */
 export async function notifyOwner(
   payload: NotificationPayload
 ): Promise<boolean> {
-  const { title, content } = validatePayload(payload);
+  const { title, content } = payload;
 
-  if (!ENV.forgeApiUrl) {
-    throw new TRPCError({
-      code: "INTERNAL_SERVER_ERROR",
-      message: "Notification service URL is not configured.",
-    });
+  if (!isNonEmptyString(title) || !isNonEmptyString(content)) {
+    console.warn("[Notification] Title and content are required.");
+    return false;
   }
 
-  if (!ENV.forgeApiKey) {
-    throw new TRPCError({
-      code: "INTERNAL_SERVER_ERROR",
-      message: "Notification service API key is not configured.",
-    });
+  const trimmedTitle = trimValue(title).substring(0, TITLE_MAX_LENGTH);
+  const trimmedContent = trimValue(content).substring(0, CONTENT_MAX_LENGTH);
+
+  // If Forge API is not configured (standalone mode), log to console and return
+  if (!ENV.forgeApiUrl || !ENV.forgeApiKey) {
+    console.log("[Notification] (standalone mode) Notification not sent - service not configured:");
+    console.log(`  Title: ${trimmedTitle}`);
+    console.log(`  Content: ${trimmedContent.substring(0, 100)}...`);
+    return false;
   }
 
   const endpoint = buildEndpointUrl(ENV.forgeApiUrl);
@@ -93,7 +62,7 @@ export async function notifyOwner(
         "content-type": "application/json",
         "connect-protocol-version": "1",
       },
-      body: JSON.stringify({ title, content }),
+      body: JSON.stringify({ title: trimmedTitle, content: trimmedContent }),
     });
 
     if (!response.ok) {

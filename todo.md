@@ -123,3 +123,13 @@
 
 ## Link de Download do E-book
 - [x] Configurar link de download do e-book para arquivo no Google Drive (ID: 1bUg6kLee52dTprVQbdGSglo7JmFMMHQR)
+
+## Independência do Manus (Deploy Railway)
+- [x] Adaptar notification.ts para funcionar sem Forge API (graceful fallback)
+- [x] Remover dependência do Manus OAuth no frontend (main.tsx não redireciona mais)
+- [x] Remover rotas admin/notificações que dependiam de auth Manus
+- [x] Remover componentes não utilizados (NotificationCenter, AdminDashboard, AdminLeads, NotificationDemo)
+- [x] Build de produção passando sem erros
+- [x] Todos os testes passando (6/6)
+- [x] Site funciona 100% standalone sem variáveis do Manus
+- [x] Push para GitHub com código atualizado
